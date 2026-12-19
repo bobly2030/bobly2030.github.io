@@ -646,6 +646,15 @@
     renderWorks(true);
   }
 
+  // '2023 세계평화미술대전 특선' → 1줄: 🏆 2023 · 특선 / 2줄: 세계평화미술대전
+  function awardBadge(award) {
+    var p = award.split(' ');
+    if (p.length < 3) return '<p class="work-card__award"><span class="work-card__award-top">🏆 ' + award + '</span></p>';
+    return '<p class="work-card__award" aria-label="' + award + '">' +
+      '<span class="work-card__award-top" aria-hidden="true">🏆 ' + p[0] + ' · ' + p[p.length - 1] + '</span>' +
+      '<span class="work-card__award-name" aria-hidden="true">' + p.slice(1, -1).join(' ') + '</span></p>';
+  }
+
   function renderWorks(animate) {
     var grid = $('#works-grid');
     var list = WORKS.filter(function (w) { return state.filter === 'all' || w.cats.indexOf(state.filter) !== -1; });
@@ -664,7 +673,8 @@
           '</figure>' +
           '<div class="work-card__info">' +
             '<h3 class="work-card__en">' + w.en + '</h3>' +
-            '<p class="work-card__ko">' + w.ko + (w.award ? ' · <span class="work-card__award">🏆 ' + w.award + '</span>' : '') + '</p>' +
+            '<p class="work-card__ko">' + w.ko + '</p>' +
+            (w.award ? awardBadge(w.award) : '') +
             '<p class="work-card__foot"><span class="work-card__size">' + w.hole + ' · ' + dimOf(w) + '</span><span class="work-card__price' + (w.sold ? ' work-card__price--sold' : '') + '">' + (w.sold ? 'Sold Out' : (w.origPrice ? '<del class="work-card__price-orig">' + w.origPrice + '</del> ' + w.price : w.price)) + '</span></p>' +
           '</div>' +
         '</a>' +

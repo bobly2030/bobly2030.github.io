@@ -1914,9 +1914,20 @@ body.menu-open .site-header {
 }
 
 .work-card__award {
-  color: var(--scarlet-deep);
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border: 1px solid rgba(185, 72, 60, 0.25);
+  border-radius: 8px;
+  background: rgba(185, 72, 60, 0.08);
+  font-size: 0.72rem;
   font-weight: 600;
+  line-height: 1.45;
+  color: var(--scarlet-deep);
 }
+.work-card__award-name { font-weight: 500; font-size: 0.95em; }
 .modal__tag--award {
   background: rgba(185, 72, 60, 0.12);
   color: var(--scarlet-deep);
