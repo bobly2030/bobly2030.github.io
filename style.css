@@ -280,12 +280,12 @@ body.menu-open .site-header {
   position: relative;
   display: inline-block;
   padding: 6px 0;
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--ink);
+  color: #161412;
   transition: color 0.3s var(--ease);
 }
 .nav__link::after {
@@ -311,8 +311,8 @@ body.menu-open .site-header {
   border: 1px solid var(--scarlet);
   border-radius: 999px;
   background: var(--scarlet);
-  font-size: 0.76rem;
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-decoration: none;
   color: #FFF9F4;
