@@ -1463,7 +1463,7 @@ body.menu-open .site-header {
 /* 푸터: 채도를 낮춘 진한 머스터드 + 어두운 글자 */
 .site-footer {
   --ft-ink: #2B2418;
-  background: #AD9047;
+  background: #D2B96E;
   color: rgba(43, 36, 24, 0.82);
   padding: clamp(48px, 5.5vw, 72px) 0 28px;
 }
