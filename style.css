@@ -24,7 +24,8 @@
   --shadow-md: 0 2px 4px rgba(34, 32, 30, 0.05), 0 26px 60px -26px rgba(34, 32, 30, 0.34);
   --shadow-lg: 0 36px 100px -34px rgba(18, 14, 12, 0.5);
   --serif: "Cormorant Garamond", "Noto Serif KR", "Hahmlet", "AppleMyungjo", "Batang", serif;
-  --sans: "Noto Sans KR", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+  --sans: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+  --title-ko: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
   --header-h: 78px;
   --container: 1240px;
   --gutter: 48px;
@@ -126,7 +127,7 @@ svg { display: block; }
 }
 .section-title {
   margin-top: 18px;
-  font-family: var(--serif);
+  font-family: var(--title-ko);
   font-weight: 700;
   font-size: clamp(2.25rem, 4.4vw, 3.75rem);
   line-height: 1.14;
@@ -401,7 +402,7 @@ body.menu-open .site-header {
 .hero__copy { position: relative; z-index: 2; }
 .hero__title {
   margin-top: 30px;
-  font-family: var(--serif);
+  font-family: var(--title-ko);
   font-weight: 700;
   font-size: clamp(3.2rem, 6.5vw, 6.1rem);
   line-height: 1.13;
@@ -585,9 +586,9 @@ body.menu-open .site-header {
   text-align: center;
 }
 .statement__line {
-  font-family: var(--serif);
+  font-family: var(--title-ko);
   font-size: clamp(1.5rem, 3vw, 2.3rem);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--ink);
 }
@@ -735,6 +736,12 @@ body.menu-open .site-header {
   letter-spacing: 0.08em;
   color: var(--scarlet-deep);
 }
+.work-card__badge--sold {
+  background: var(--scarlet-deep);
+  color: #FFFDF9;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
 .work-card__view {
   position: absolute;
   left: 0;
@@ -787,6 +794,14 @@ body.menu-open .site-header {
   font-feature-settings: "lnum" 1;
   color: var(--scarlet);
   white-space: nowrap;
+}
+.work-card__price--sold {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
 
 .works-note {

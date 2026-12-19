@@ -112,6 +112,7 @@
       hole: '20호',
       size: '20호 (50 x 72.7cm)',
       price: '140만 원',
+      sold: true,
       img: 'images/tree_of_stillness.jpg',
       cats: ['yoga'],
       desc: [
@@ -466,13 +467,13 @@
           '<figure class="work-card__media">' +
             '<img src="' + w.img + '" alt="' + w.en + ' (' + w.ko + ') — Acrylic on canvas, ' + w.size + '" width="1200" height="1500" loading="lazy" decoding="async">' +
             '<span class="work-card__no">' + pad2(w.no) + '</span>' +
-            (featured ? '<span class="work-card__badge">대표작 30호</span>' : '') +
+            (w.sold ? '<span class="work-card__badge work-card__badge--sold">SOLD OUT</span>' : (featured ? '<span class="work-card__badge">대표작 30호</span>' : '')) +
             '<span class="work-card__view">View the story</span>' +
           '</figure>' +
           '<div class="work-card__info">' +
             '<h3 class="work-card__en">' + w.en + '</h3>' +
             '<p class="work-card__ko">' + w.ko + '</p>' +
-            '<p class="work-card__foot"><span class="work-card__size">' + w.hole + ' · ' + dimOf(w) + '</span><span class="work-card__price">' + w.price + '</span></p>' +
+            '<p class="work-card__foot"><span class="work-card__size">' + w.hole + ' · ' + dimOf(w) + '</span><span class="work-card__price' + (w.sold ? ' work-card__price--sold' : '') + '">' + (w.sold ? 'Sold Out' : w.price) + '</span></p>' +
           '</div>' +
         '</a>' +
       '</article>';
@@ -581,7 +582,7 @@
     $('#modal-title').textContent = w.en;
     $('#modal-ko').textContent = w.ko;
     $('#modal-size').textContent = w.size;
-    $('#modal-price').textContent = w.price;
+    $('#modal-price').textContent = w.sold ? 'Sold Out (소장 완료)' : w.price;
 
     var quoteEl = $('#modal-quote');
     if (w.quoteEn) {
