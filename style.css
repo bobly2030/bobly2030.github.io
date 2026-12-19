@@ -271,13 +271,7 @@ body.menu-open .site-header {
   color: var(--ink-3);
 }
 
-.nav {
-  margin-left: auto;
-  padding: 6px 22px;
-  border-radius: 999px;
-  background: rgba(255, 250, 246, 0.12);
-  border: 1px solid rgba(255, 245, 238, 0.24);
-}
+.nav { margin-left: auto; }
 .nav__list { display: flex; align-items: center; gap: 24px; }
 .nav__link {
   position: relative;
