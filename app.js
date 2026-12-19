@@ -337,7 +337,7 @@
       ko: '너에게로 가는 길',
       hole: '20호',
       size: '20호 (50 x 70cm)',
-      price: '100만 원',
+      price: '70만 원',
       img: 'images/the_way_to_you.jpg',
       cats: ['exhibition2023'],
       desc: [
@@ -352,7 +352,7 @@
       ko: '바람에 실린 꿈',
       hole: '20호',
       size: '20호 (50 x 70cm)',
-      price: '100만 원',
+      price: '70만 원',
       img: 'images/dreams_carried_by_the_wind.jpg',
       cats: ['exhibition2023'],
       desc: [
@@ -367,7 +367,7 @@
       ko: '나비와 함께하는 신비한 여행',
       hole: '20호',
       size: '20호 (50 x 70cm)',
-      price: '100만 원',
+      price: '70만 원',
       img: 'images/mystical_voyage_with_butterfly.jpg',
       cats: ['exhibition2023'],
       desc: [
