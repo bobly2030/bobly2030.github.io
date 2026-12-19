@@ -232,7 +232,8 @@
       ko: '연결',
       hole: '15호',
       size: '15호 (53 x 56cm)',
-      price: '100만 원',
+      price: '70만 원',
+      origPrice: '100만 원',
       img: 'images/connection.jpg',
       cats: ['daily'],
       desc: [
