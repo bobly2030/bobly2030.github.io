@@ -608,8 +608,15 @@
     visible: WORKS.map(function (w) { return w.id; }),
     openId: null,
     modalList: [],
-    menuOpen: false
+    menuOpen: false,
+    expanded: false
   };
+
+  // 모바일에서는 '전체' 보기일 때 처음 8점만 보여 주고 '더 보기'로 펼침
+  var MOBILE_PREVIEW = 8;
+  function isMobile() {
+    return window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+  }
 
   /* ───────────── 4. Works: 필터 & 카드 ───────────── */
   function renderFilters() {
@@ -664,6 +671,8 @@
       '</article>';
     }).join('');
 
+    updateWorksMore(list.length);
+
     var countEl = $('#work-count');
     if (countEl) {
       if (state.filter === 'all') {
@@ -672,6 +681,30 @@
         var f = FILTERS.filter(function (x) { return x.id === state.filter; })[0];
         countEl.innerHTML = '‘' + f.label + '’ <strong>' + list.length + '</strong>점';
       }
+    }
+  }
+
+  function updateWorksMore(total) {
+    var wrap = $('#works-more');
+    var grid = $('#works-grid');
+    if (!wrap || !grid) return;
+    var collapse = isMobile() && state.filter === 'all' && !state.expanded && total > MOBILE_PREVIEW;
+    grid.classList.toggle('is-collapsed', collapse);
+    wrap.hidden = !collapse;
+    if (collapse) $('#works-more-btn').textContent = '작품 ' + (total - MOBILE_PREVIEW) + '점 더 보기';
+  }
+
+  function initWorksMore() {
+    var btn = $('#works-more-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      state.expanded = true;
+      updateWorksMore(0);
+    });
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(max-width: 640px)');
+      var onChange = function () { updateWorksMore(state.visible.length); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
     }
   }
 
@@ -1057,6 +1090,7 @@
   function init() {
     renderFilters();
     renderWorks(false);
+    initWorksMore();
     renderExhibitions();
     initModalEvents();
     initHeader();
