@@ -468,7 +468,9 @@
       ko: '팡파레 1 · The Festival of My Life',
       hole: '20호',
       size: '20호 (50 x 70cm)',
-      price: '100만 원',
+      price: '70만 원',
+      origPrice: '100만 원',
+      award: '2023 세계평화미술대전 특선',
       img: 'images/fanfare_1_festival_of_my_life.jpg',
       cats: ['exhibition2023'],
       desc: [
@@ -484,7 +486,9 @@
       ko: '팡파레 2 · Bloom Like Wild Flowers',
       hole: '20호',
       size: '20호 (50 x 70cm)',
-      price: '100만 원',
+      price: '70만 원',
+      origPrice: '100만 원',
+      award: '2023 세계평화미술대전 특선',
       img: 'images/fanfare_2_bloom_like_wild_flowers.jpg',
       cats: ['exhibition2023'],
       desc: [
@@ -653,7 +657,7 @@
           '</figure>' +
           '<div class="work-card__info">' +
             '<h3 class="work-card__en">' + w.en + '</h3>' +
-            '<p class="work-card__ko">' + w.ko + '</p>' +
+            '<p class="work-card__ko">' + w.ko + (w.award ? ' · <span class="work-card__award">🏆 ' + w.award + '</span>' : '') + '</p>' +
             '<p class="work-card__foot"><span class="work-card__size">' + w.hole + ' · ' + dimOf(w) + '</span><span class="work-card__price' + (w.sold ? ' work-card__price--sold' : '') + '">' + (w.sold ? 'Sold Out' : (w.origPrice ? '<del class="work-card__price-orig">' + w.origPrice + '</del> ' + w.price : w.price)) + '</span></p>' +
           '</div>' +
         '</a>' +
@@ -759,7 +763,7 @@
     $('#modal-total').textContent = WORKS.length;
     $('#modal-tags').innerHTML = w.cats.map(function (c) {
       return '<span class="modal__tag">' + TAG_LABEL[c] + '</span>';
-    }).join('');
+    }).join('') + (w.award ? '<span class="modal__tag modal__tag--award">🏆 ' + w.award + '</span>' : '');
     $('#modal-title').textContent = w.en;
     $('#modal-ko').textContent = w.ko;
     $('#modal-size').textContent = w.size;
@@ -773,7 +777,7 @@
       quoteEl.innerHTML = '';
     }
 
-    $('#modal-desc').innerHTML = w.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+    $('#modal-desc').innerHTML = (w.award ? '<p class="modal__award">🏆 <strong>수상 이력</strong> · ' + w.award + ' (2023.08.28)</p>' : '') + w.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
     $('#modal-inquire').href = buildMailto(w);
     var noteEl = $('#modal-note');
     if (noteEl) {

@@ -1862,3 +1862,23 @@ body.menu-open .site-header {
   .hero__seal svg { animation: none; }
   .hero__scroll i { animation: none; }
 }
+
+.work-card__award {
+  color: var(--scarlet-deep);
+  font-weight: 600;
+}
+.modal__tag--award {
+  background: rgba(185, 72, 60, 0.12);
+  color: var(--scarlet-deep);
+  border-color: rgba(185, 72, 60, 0.25);
+  font-weight: 600;
+}
+.modal__award {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(185, 72, 60, 0.07);
+  border-left: 3px solid var(--scarlet);
+  color: var(--ink);
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
