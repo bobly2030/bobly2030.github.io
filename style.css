@@ -1874,3 +1874,44 @@ body.menu-open .site-header {
   font-size: 0.9rem;
   margin-bottom: 14px;
 }
+
+/* ───────────── FAQ ───────────── */
+.faq { background: var(--bg-soft); border-top: 1px solid var(--line); }
+.faq-list { display: grid; gap: 12px; max-width: 880px; }
+.faq-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #FFFDF9;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.faq-item[open] {
+  border-color: rgba(185, 72, 60, 0.32);
+  box-shadow: var(--shadow-sm);
+}
+.faq-item__q {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 24px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.faq-item__q::-webkit-details-marker { display: none; }
+.faq-item__q::after {
+  content: "+";
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--scarlet);
+  flex: none;
+}
+.faq-item[open] .faq-item__q::after { content: "−"; }
+.faq-item__a {
+  padding: 0 24px 20px;
+  color: var(--ink-2);
+  font-size: 0.94rem;
+  line-height: 1.75;
+}
