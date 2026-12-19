@@ -1362,10 +1362,10 @@ body.menu-open .site-header {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px 24px;
-  font-size: 0.8rem;
-  color: var(--ink-3);
+  font-size: 0.86rem;
+  color: var(--ink-2);
 }
-.commission__foot a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+.commission__foot a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--line-strong); }
 .commission__foot a:hover { color: var(--scarlet); border-color: var(--scarlet); }
 
 /* ───────────── 11. Contact ───────────── */
