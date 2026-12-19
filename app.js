@@ -292,7 +292,8 @@
       ko: '베이커리의 손길',
       hole: '15호',
       size: '15호 (53 x 56cm)',
-      price: '100만 원',
+      price: '70만 원',
+      origPrice: '100만 원',
       img: 'images/the_bakers_touch.jpg',
       cats: ['daily'],
       desc: [
@@ -307,7 +308,8 @@
       ko: '빵굽는 기쁨',
       hole: '15호',
       size: '15호 (53 x 56cm)',
-      price: '100만 원',
+      price: '70만 원',
+      origPrice: '100만 원',
       img: 'images/baking_joy.jpg',
       cats: ['daily'],
       desc: [
@@ -322,7 +324,8 @@
       ko: '빵의 정원',
       hole: '15호',
       size: '15호 (53 x 56cm)',
-      price: '100만 원',
+      price: '70만 원',
+      origPrice: '100만 원',
       img: 'images/the_bread_garden.jpg',
       cats: ['daily'],
       desc: [
@@ -338,6 +341,7 @@
       hole: '20호',
       size: '20호 (50 x 70cm)',
       price: '70만 원',
+      origPrice: '100만 원',
       img: 'images/the_way_to_you.jpg',
       cats: ['exhibition2023'],
       desc: [
@@ -353,6 +357,7 @@
       hole: '20호',
       size: '20호 (50 x 70cm)',
       price: '70만 원',
+      origPrice: '100만 원',
       img: 'images/dreams_carried_by_the_wind.jpg',
       cats: ['exhibition2023'],
       desc: [
@@ -368,6 +373,7 @@
       hole: '20호',
       size: '20호 (50 x 70cm)',
       price: '70만 원',
+      origPrice: '100만 원',
       img: 'images/mystical_voyage_with_butterfly.jpg',
       cats: ['exhibition2023'],
       desc: [
@@ -606,13 +612,13 @@
           '<figure class="work-card__media">' +
             '<img src="' + w.img + '" alt="' + w.en + ' (' + w.ko + ') — Acrylic on canvas, ' + w.size + '" width="1200" height="1500" loading="lazy" decoding="async">' +
             '<span class="work-card__no">' + pad2(w.no) + '</span>' +
-            (w.sold ? '<span class="work-card__badge work-card__badge--sold">SOLD OUT</span>' : (featured ? '<span class="work-card__badge">대표작 30호</span>' : '')) +
+            (w.sold ? '<span class="work-card__badge work-card__badge--sold">SOLD OUT</span>' : (w.origPrice ? '<span class="work-card__badge work-card__badge--sale">SPECIAL · 30% OFF</span>' : (featured ? '<span class="work-card__badge">대표작 30호</span>' : ''))) +
             '<span class="work-card__view">View the story</span>' +
           '</figure>' +
           '<div class="work-card__info">' +
             '<h3 class="work-card__en">' + w.en + '</h3>' +
             '<p class="work-card__ko">' + w.ko + '</p>' +
-            '<p class="work-card__foot"><span class="work-card__size">' + w.hole + ' · ' + dimOf(w) + '</span><span class="work-card__price' + (w.sold ? ' work-card__price--sold' : '') + '">' + (w.sold ? 'Sold Out' : w.price) + '</span></p>' +
+            '<p class="work-card__foot"><span class="work-card__size">' + w.hole + ' · ' + dimOf(w) + '</span><span class="work-card__price' + (w.sold ? ' work-card__price--sold' : '') + '">' + (w.sold ? 'Sold Out' : (w.origPrice ? '<del class="work-card__price-orig">' + w.origPrice + '</del> ' + w.price : w.price)) + '</span></p>' +
           '</div>' +
         '</a>' +
       '</article>';
@@ -692,7 +698,7 @@
       '· 작품: ' + w.en + ' (' + w.ko + ')',
       '· 사이즈: ' + w.size,
       '· 재료: Acrylic on canvas',
-      '· 가격: ' + w.price,
+      '· 가격: ' + (w.origPrice ? w.price + ' (정가 ' + w.origPrice + ')' : w.price),
       '',
       '성함:',
       '연락처:',
@@ -721,7 +727,7 @@
     $('#modal-title').textContent = w.en;
     $('#modal-ko').textContent = w.ko;
     $('#modal-size').textContent = w.size;
-    $('#modal-price').textContent = w.sold ? 'Sold Out (소장 완료)' : w.price;
+    $('#modal-price').innerHTML = w.sold ? 'Sold Out (소장 완료)' : (w.origPrice ? '<del class="modal__price-orig">' + w.origPrice + '</del> ' + w.price + ' <span class="modal__sale-tag">30% OFF</span>' : w.price);
 
     var quoteEl = $('#modal-quote');
     if (w.quoteEn) {

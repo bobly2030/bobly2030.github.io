@@ -742,6 +742,41 @@ body.menu-open .site-header {
   font-weight: 600;
   letter-spacing: 0.1em;
 }
+.work-card__badge--sale {
+  background: var(--scarlet);
+  color: #FFFDF9;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.work-card__price-orig {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  text-decoration: line-through;
+  margin-right: 4px;
+}
+.modal__price-orig {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.88rem;
+  color: var(--ink-3);
+  text-decoration: line-through;
+  margin-right: 6px;
+}
+.modal__sale-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--scarlet);
+  color: #FFFDF9;
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+}
 .work-card__view {
   position: absolute;
   left: 0;
