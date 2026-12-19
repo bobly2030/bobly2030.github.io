@@ -1231,7 +1231,12 @@ body.menu-open .site-header {
 }
 
 /* ───────────── 10. Commission & Studio Work ───────────── */
-.commission { background: #1F1D1B; color: var(--bg); overflow: hidden; }
+.commission {
+  /* 헤더와 같은 딥 스칼렛 브라운 계열 */
+  background: linear-gradient(160deg, #6B2420 0%, #561C19 55%, #4A1815 100%);
+  color: var(--bg);
+  overflow: hidden;
+}
 .commission::before {
   content: "";
   position: absolute;
