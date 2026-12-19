@@ -885,7 +885,7 @@ body.menu-open .site-header {
   background: #fff;
   box-shadow: var(--shadow-sm);
 }
-.artist__portrait img { width: 100%; height: 100%; object-fit: cover; }
+.artist__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
 .artist__name {
   margin-top: 22px;
   font-family: var(--serif);
