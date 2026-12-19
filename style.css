@@ -1232,9 +1232,9 @@ body.menu-open .site-header {
 
 /* ───────────── 10. Commission & Studio Work ───────────── */
 .commission {
-  /* 헤더와 같은 딥 스칼렛 브라운 계열 */
-  background: linear-gradient(160deg, #6B2420 0%, #561C19 55%, #4A1815 100%);
-  color: var(--bg);
+  /* 연한 하늘색 바탕 + 어두운 글자 */
+  background: linear-gradient(180deg, #EAF3FA 0%, #DCEBF6 100%);
+  color: var(--ink);
   overflow: hidden;
 }
 .commission::before {
@@ -1244,14 +1244,14 @@ body.menu-open .site-header {
   top: -160px;
   width: 520px;
   height: 520px;
-  border: 1px solid rgba(244, 239, 232, 0.08);
+  border: 1px solid rgba(58, 98, 130, 0.14);
   border-radius: 50%;
   pointer-events: none;
 }
-.commission .eyebrow { color: #DBA69B; }
-.commission .section-title { color: var(--bg); }
-.commission .section-title em { color: #E8B4AB; }
-.commission__desc { max-width: 440px; padding-bottom: 6px; font-size: 0.94rem; line-height: 1.9; color: rgba(244, 239, 232, 0.66); }
+.commission .eyebrow { color: var(--scarlet); }
+.commission .section-title { color: var(--ink); }
+.commission .section-title em { color: var(--scarlet); }
+.commission__desc { max-width: 440px; padding-bottom: 6px; font-size: 0.94rem; line-height: 1.9; color: var(--ink-2); }
 
 .commission-grid {
   display: grid;
@@ -1263,13 +1263,14 @@ body.menu-open .site-header {
   display: flex;
   flex-direction: column;
   padding: clamp(28px, 3.4vw, 46px);
-  border: 1px solid rgba(244, 239, 232, 0.14);
-  background: rgba(244, 239, 232, 0.035);
+  border: 1px solid rgba(58, 98, 130, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 18px 40px -28px rgba(40, 80, 110, 0.35);
   transition: border-color 0.4s var(--ease), background-color 0.4s var(--ease), transform 0.4s var(--ease);
 }
 .service-card:hover {
-  border-color: rgba(232, 180, 171, 0.4);
-  background: rgba(244, 239, 232, 0.06);
+  border-color: rgba(158, 42, 43, 0.3);
+  background: #fff;
   transform: translateY(-3px);
 }
 .service-card__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -1277,16 +1278,16 @@ body.menu-open .site-header {
   font-family: var(--serif);
   font-style: italic;
   font-size: 1.1rem;
-  color: #E8B4AB;
+  color: var(--scarlet);
 }
 .service-card__icon {
   width: 52px;
   height: 52px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(244, 239, 232, 0.2);
+  border: 1px solid rgba(158, 42, 43, 0.25);
   border-radius: 50%;
-  color: #E8B4AB;
+  color: var(--scarlet);
 }
 .service-card__icon svg { width: 22px; height: 22px; }
 .service-card__kicker {
@@ -1294,7 +1295,7 @@ body.menu-open .site-header {
   font-size: 0.62rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(244, 239, 232, 0.5);
+  color: var(--ink-3);
 }
 .service-card__title {
   margin-top: 10px;
@@ -1303,25 +1304,25 @@ body.menu-open .site-header {
   font-size: clamp(1.5rem, 2.3vw, 2rem);
   line-height: 1.32;
   letter-spacing: 0.005em;
-  color: var(--bg);
+  color: var(--ink);
 }
 .service-card__desc {
   margin-top: 16px;
   font-size: 0.92rem;
   line-height: 1.95;
-  color: rgba(244, 239, 232, 0.72);
+  color: var(--ink-2);
 }
 .service-card__point {
   margin-top: 18px;
   padding-top: 16px;
-  border-top: 1px solid rgba(244, 239, 232, 0.12);
+  border-top: 1px solid var(--line);
   display: flex;
   gap: 10px;
   font-size: 0.84rem;
   line-height: 1.75;
   word-break: keep-all;
   overflow-wrap: break-word;
-  color: rgba(244, 239, 232, 0.84);
+  color: var(--ink-2);
 }
 .service-card__point::before {
   content: "";
@@ -1330,16 +1331,17 @@ body.menu-open .site-header {
   height: 5px;
   margin-top: 9px;
   border-radius: 50%;
-  background: #E8B4AB;
+  background: var(--scarlet);
 }
 .service-card__tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
 .service-card__tags li {
   padding: 4px 12px;
-  border: 1px solid rgba(244, 239, 232, 0.18);
+  border: 1px solid rgba(58, 98, 130, 0.22);
   border-radius: 999px;
+  background: rgba(234, 243, 250, 0.7);
   font-size: 0.68rem;
   letter-spacing: 0.06em;
-  color: rgba(244, 239, 232, 0.64);
+  color: var(--ink-2);
 }
 .service-card__actions {
   margin-top: auto;
@@ -1349,6 +1351,10 @@ body.menu-open .site-header {
   gap: 10px;
 }
 .service-card .btn { padding: 13px 24px; font-size: 0.82rem; }
+.commission .btn--light { background: var(--scarlet); color: #FFF9F4; }
+.commission .btn--light:hover { background: var(--scarlet-deep); box-shadow: 0 16px 30px -18px rgba(158, 42, 43, 0.6); }
+.commission .btn--ghost-light { border-color: var(--line-strong); color: var(--ink); }
+.commission .btn--ghost-light:hover { border-color: var(--scarlet); color: var(--scarlet); background: rgba(158, 42, 43, 0.04); }
 .commission__foot {
   margin-top: 30px;
   display: flex;
@@ -1357,10 +1363,10 @@ body.menu-open .site-header {
   flex-wrap: wrap;
   gap: 10px 24px;
   font-size: 0.8rem;
-  color: rgba(244, 239, 232, 0.5);
+  color: var(--ink-3);
 }
-.commission__foot a { color: rgba(244, 239, 232, 0.78); text-decoration: none; border-bottom: 1px solid rgba(244, 239, 232, 0.3); }
-.commission__foot a:hover { color: #fff; border-color: #fff; }
+.commission__foot a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+.commission__foot a:hover { color: var(--scarlet); border-color: var(--scarlet); }
 
 /* ───────────── 11. Contact ───────────── */
 .contact { background: var(--bg-soft); }
