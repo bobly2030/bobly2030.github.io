@@ -272,35 +272,30 @@ body.menu-open .site-header {
 }
 
 .nav { margin-left: auto; }
-.nav__list { display: flex; align-items: center; gap: 24px; }
+.nav__list { display: flex; align-items: center; gap: 6px; }
 .nav__link {
   position: relative;
   display: inline-block;
-  padding: 6px 0;
+  padding: 8px 14px;
+  border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
   color: #FFF9F4;
-  transition: color 0.3s var(--ease);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
-.nav__link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1.5px;
-  background: #FFD6C2;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.45s var(--ease);
+.nav__link.is-active {
+  background: rgba(255, 249, 244, 0.18);
+  color: #FFE4D4;
 }
-.nav__link:hover,
-.nav__link.is-active { color: #FFD6C2; }
-.nav__link:hover::after,
-.nav__link.is-active::after { transform: scaleX(1); transform-origin: left; }
+.nav__link:hover {
+  background: rgba(255, 249, 244, 0.26);
+  box-shadow: inset 0 0 0 1px rgba(255, 249, 244, 0.5);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
 
 .site-header__cta {
   flex: none;
