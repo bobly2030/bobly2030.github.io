@@ -1959,12 +1959,27 @@ body.menu-open .site-header {
 .faq { background: var(--bg-soft); border-top: 1px solid var(--line); }
 .faq-list { display: grid; gap: 12px; }
 /* 설명 문장을 제목 바로 아래 한 줄로 */
-.section-head--stack { flex-direction: column; align-items: flex-start; gap: 18px; }
-.section-head--stack .section-head__desc { max-width: none; padding-bottom: 0; }
+/* PC: 소개 문장을 제목 바로 옆에 작은 글씨 한 줄로. 자리가 모자라면 제목 아래로 */
+.section-head--stack { justify-content: flex-start; align-items: flex-end; flex-wrap: wrap; gap: 14px 32px; }
+.section-head--stack .section-head__desc,
+.section-head--stack .commission__desc {
+  max-width: none;
+  padding-bottom: 0.9em;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+/* 위의 작은 영문 라벨이 제목보다 길어도 소개 문장이 제목 바로 옆에 붙도록 */
+.section-head--stack .eyebrow { max-width: 0; overflow: visible; white-space: nowrap; }
+@media (max-width: 1024px) {
+  .section-head--stack .eyebrow { max-width: none; }
+  .section-head--stack { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .section-head--stack .section-head__desc,
+  .section-head--stack .commission__desc { padding-bottom: 0; font-size: 0.94rem; white-space: normal; }
+}
 .mo-only { display: none; }
 @media (max-width: 640px) {
   .mo-only { display: inline; }
-  .section-head--stack .section-head__desc { font-size: 0.84rem; letter-spacing: -0.01em; }
+  #faq .section-head__desc { font-size: 0.84rem; letter-spacing: -0.01em; }
 }
 .faq-item {
   border: 1px solid var(--line);
