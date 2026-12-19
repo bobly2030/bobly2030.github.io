@@ -744,6 +744,15 @@
 
     $('#modal-desc').innerHTML = w.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
     $('#modal-inquire').href = buildMailto(w);
+    var noteEl = $('#modal-note');
+    if (noteEl) {
+      var noteSpan = noteEl.querySelector('span');
+      if (noteSpan) {
+        noteSpan.textContent = w.cats.indexOf('small') !== -1
+          ? '이 작품은 작은 소품용 그림으로 원목 액자 및 배송비가 포함되어 있습니다.'
+          : '가격은 액자 없이 캔버스 그대로(모서리까지 마감), 배송비 포함입니다.';
+      }
+    }
 
     var prevBtn = $('#modal-prev-title');
     var nextBtn = $('#modal-next-title');
