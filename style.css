@@ -1460,39 +1460,60 @@ body.menu-open .site-header {
 .channel__link:hover .channel__arrow { transform: translate(2px, -2px); color: var(--scarlet); }
 
 /* ───────────── 12. Footer ───────────── */
-.site-footer { background: #1E1C1A; color: rgba(250, 248, 245, 0.72); padding: clamp(42px, 5vw, 62px) 0 30px; }
+/* 푸터: 채도를 낮춘 진한 머스터드 + 어두운 글자 */
+.site-footer {
+  --ft-ink: #2B2418;
+  background: #AD9047;
+  color: rgba(43, 36, 24, 0.82);
+  padding: clamp(48px, 5.5vw, 72px) 0 28px;
+}
 .site-footer__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 28px 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(43, 36, 24, 0.22);
+}
+.site-footer__id { display: flex; flex-direction: column; gap: 18px; }
+.site-footer .brand { color: var(--ft-ink); }
+.site-footer .brand__sub { color: rgba(43, 36, 24, 0.62); }
+.site-footer .brand__mark { box-shadow: 0 0 0 2px rgba(255, 249, 240, 0.7); }
+.site-footer__slogan {
+  font-family: "Gowun Batang", "Noto Serif KR", serif;
+  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ft-ink);
+}
+.site-footer__nav ul { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.site-footer__nav a {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(43, 36, 24, 0.78);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.site-footer__nav a:hover { color: #7C1F20; }
+.site-footer__bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 20px 32px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid rgba(250, 248, 245, 0.12);
-}
-.site-footer .brand { color: var(--bg); }
-.site-footer .brand__sub { color: rgba(250, 248, 245, 0.5); }
-.site-footer .brand__mark { box-shadow: 0 0 0 1px rgba(250, 248, 245, 0.18); }
-.site-footer__slogan { font-family: var(--serif); font-size: 1.24rem; letter-spacing: 0.04em; color: rgba(250, 248, 245, 0.9); }
-.site-footer__nav ul { display: flex; flex-wrap: wrap; gap: 10px 26px; }
-.site-footer__nav a {
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(250, 248, 245, 0.6);
-  text-decoration: none;
-  transition: color 0.3s;
-}
-.site-footer__nav a:hover { color: #fff; }
-.site-footer__bottom {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
   gap: 8px 16px;
   padding-top: 22px;
-  font-size: 0.68rem;
-  letter-spacing: 0.05em;
-  color: rgba(250, 248, 245, 0.42);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: rgba(43, 36, 24, 0.66);
+}
+.site-footer__motto {
+  font-family: "Gowun Batang", "Noto Serif KR", serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  color: rgba(43, 36, 24, 0.8);
 }
 
 /* ───────────── 13. Modal ───────────── */
@@ -1895,7 +1916,7 @@ body.menu-open .site-header {
   .contact__email { font-size: 1.45rem; }
 
   .site-footer__top { flex-direction: column; align-items: flex-start; }
-  .site-footer__bottom { flex-direction: column; }
+  .site-footer__bottom { flex-direction: column; align-items: flex-start; text-align: left; }
 
   .modal__specs { grid-template-columns: 1fr 1fr; }
   .modal__specs .is-price { grid-column: 1 / -1; }
