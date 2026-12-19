@@ -44,6 +44,8 @@ html {
 }
 
 body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
   margin: 0;
   background: var(--bg);
   color: var(--ink);
@@ -598,6 +600,7 @@ body.menu-open .site-header {
   line-height: 1.45;
   color: var(--ink);
   text-wrap: balance;
+  word-break: keep-all;
 }
 .statement__line em { font-style: normal; color: var(--scarlet); }
 .statement__sub {
@@ -608,6 +611,8 @@ body.menu-open .site-header {
   letter-spacing: 0.01em;
   color: var(--ink-3);
   text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 /* ───────────── 6. Works ───────────── */
@@ -1767,6 +1772,8 @@ body.menu-open .site-header {
   .brand__name { font-size: 1.28rem; }
   .brand__sub { margin-top: 4px; font-size: 0.5rem; letter-spacing: 0.2em; }
   .site-header__cta { display: none; }
+  .menu-toggle { margin-left: auto; margin-right: -8px; }
+  .menu-toggle span { height: 2px; }
   .section { padding: 72px 0; }
   .pc-only { display: none; }
 
@@ -1788,8 +1795,8 @@ body.menu-open .site-header {
   .hero__arch { inset: 4% 5% 6% 5%; transform: translate(12px, -10px); }
 
   .statement__inner { padding: 34px 4px; }
-  .statement__line { font-size: clamp(1.12rem, 4.8vw, 1.38rem); }
-  .statement__sub { font-size: 0.82rem; }
+  .statement__line { font-size: clamp(1.5rem, 6.6vw, 1.85rem); line-height: 1.4; }
+  .statement__sub { margin-top: 16px; font-size: 0.9rem; }
 
   .filter-bar { gap: 12px; padding-bottom: 16px; }
   .filter-bar__pills {
