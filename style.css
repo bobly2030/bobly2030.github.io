@@ -1957,7 +1957,15 @@ body.menu-open .site-header {
 
 /* ───────────── FAQ ───────────── */
 .faq { background: var(--bg-soft); border-top: 1px solid var(--line); }
-.faq-list { display: grid; gap: 12px; max-width: 880px; }
+.faq-list { display: grid; gap: 12px; }
+/* 설명 문장을 제목 바로 아래 한 줄로 */
+.section-head--stack { flex-direction: column; align-items: flex-start; gap: 18px; }
+.section-head--stack .section-head__desc { max-width: none; padding-bottom: 0; }
+.mo-only { display: none; }
+@media (max-width: 640px) {
+  .mo-only { display: inline; }
+  .section-head--stack .section-head__desc { font-size: 0.84rem; letter-spacing: -0.01em; }
+}
 .faq-item {
   border: 1px solid var(--line);
   border-radius: var(--radius);
