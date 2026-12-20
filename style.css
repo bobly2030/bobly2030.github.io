@@ -2003,6 +2003,7 @@ body.menu-open .site-header {
   border-color: rgba(30, 42, 68, 0.22);
   font-weight: 600;
 }
+.modal__award-sub { display: block; margin-top: 2px; font-size: .85em; color: var(--ink-3, #7a7670); }
 .modal__award--expo { background: rgba(30, 42, 68, 0.06); border-left-color: #1E2A44; }
 
 /* ───────────── FAQ ───────────── */

@@ -830,7 +830,7 @@
       quoteEl.innerHTML = '';
     }
 
-    $('#modal-desc').innerHTML = (w.expo ? '<p class="modal__award modal__award--expo">🗽 <strong>해외 전시</strong> · ' + w.expo + ' 전시작 (뉴욕 Pier 36, 2025.04.03 — 04.06)</p>' : '') + (w.award ? '<p class="modal__award">🏆 <strong>수상 이력</strong> · ' + w.award + ' (2023.08.28)</p>' : '') + w.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+    $('#modal-desc').innerHTML = (w.expo ? '<p class="modal__award modal__award--expo">🗽 <strong>해외 전시</strong> · ' + w.expo + ' 전시작<span class="modal__award-sub">뉴욕 Pier 36 · 2025.04.03 — 04.06</span></p>' : '') + (w.award ? '<p class="modal__award">🏆 <strong>수상 이력</strong> · ' + w.award + ' (2023.08.28)</p>' : '') + w.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
     $('#modal-inquire').href = buildMailto(w);
     var noteEl = $('#modal-note');
     if (noteEl) {
