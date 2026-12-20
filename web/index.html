@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="web.css?v=20261220k">
+  <link rel="stylesheet" href="web.css?v=20261220m">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -326,9 +326,64 @@
       <div class="wrap contact__in">
         <p class="kicker">Contact</p>
         <h2>무료 AI 노출 진단부터<br>시작해 보세요</h2>
-        <p class="contact__lead">상호, 지역, 업종을 보내 주시면 대표 질문으로 지금의 AI 노출 상태를 확인해 알려 드립니다.</p>
+        <p class="contact__lead">아래 내용을 적어 주시면 대표 질문으로 지금의 AI 노출 상태를 확인하고, 홈페이지 방향까지 함께 제안해 드립니다.</p>
+        <form class="dform" id="dform" novalidate>
+          <input type="text" name="_honey" class="dform__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <fieldset class="dform__set">
+            <legend>1. 기본 정보</legend>
+            <div class="dform__grid">
+              <label><span>상호 <b>*</b></span><input name="상호" required maxlength="80" placeholder="예) 카페 보블리"></label>
+              <label><span>담당자 이름 <b>*</b></span><input name="이름" required maxlength="40" placeholder="성함"></label>
+              <label><span>이메일 <b>*</b></span><input type="email" name="이메일" required maxlength="120" placeholder="진단 결과를 받을 주소"></label>
+              <label><span>연락처</span><input type="tel" name="연락처" maxlength="30" placeholder="010-0000-0000 (선택)"></label>
+              <label><span>지역 <b>*</b></span><input name="지역" required maxlength="60" placeholder="예) 서울 마포구 망원동"></label>
+              <label><span>업종 <b>*</b></span>
+                <select name="업종" required>
+                  <option value="">선택해 주세요</option>
+                  <option>카페·음식점</option><option>병원·한의원</option><option>학원·교육</option>
+                  <option>공방·클래스</option><option>전문직(세무·법률 등)</option><option>작가·1인 브랜드</option>
+                  <option>숙박·펜션</option><option>쇼핑몰·제품 판매</option><option>기타</option>
+                </select>
+              </label>
+              <label class="dform__full"><span>지금 운영 중인 홈페이지·블로그·SNS 주소</span><input name="현재채널" maxlength="300" placeholder="없으면 비워 두세요. 여러 개면 쉼표로 구분"></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="dform__set">
+            <legend>2. 홈페이지 방향</legend>
+            <div class="dform__grid">
+              <div class="dform__full dform__checks" role="group" aria-label="홈페이지로 가장 이루고 싶은 것">
+                <span>홈페이지로 가장 이루고 싶은 것 <b>*</b> <em>(여러 개 선택 가능)</em></span>
+                <label><input type="checkbox" name="목적" value="새 손님 유입"> 새 손님 유입</label>
+                <label><input type="checkbox" name="목적" value="예약·문의 늘리기"> 예약·문의 늘리기</label>
+                <label><input type="checkbox" name="목적" value="브랜드 신뢰도"> 브랜드 신뢰도</label>
+                <label><input type="checkbox" name="목적" value="상품·작품 소개와 판매"> 상품·작품 소개와 판매</label>
+                <label><input type="checkbox" name="목적" value="AI·검색에 노출"> AI·검색에 노출</label>
+              </div>
+              <label class="dform__full"><span>손님이 AI에게 이렇게 물으면 우리가 답으로 나왔으면 <b>*</b></span><input name="AI질문" required maxlength="200" placeholder="예) 망원동 수제 케이크 맛있는 카페 추천해 줘"></label>
+              <label class="dform__full"><span>우리만의 강점·꼭 알리고 싶은 점 <b>*</b></span><textarea name="강점" required rows="3" maxlength="1000" placeholder="예) 매일 아침 직접 굽는 케이크, 15년 경력 파티시에, 반려견 동반 가능"></textarea></label>
+              <label class="dform__full"><span>홈페이지에 꼭 들어가야 할 내용</span><input name="필수메뉴" maxlength="300" placeholder="예) 메뉴·가격, 예약, 오시는 길, 갤러리, 후기, 자주 묻는 질문"></label>
+              <label class="dform__full"><span>원하는 분위기·참고 사이트</span><input name="분위기" maxlength="300" placeholder="예) 따뜻하고 차분하게 / 마음에 드는 사이트 주소"></label>
+              <label><span>관심 있는 패키지</span>
+                <select name="패키지">
+                  <option value="">아직 모르겠어요</option>
+                  <option>STANDARD (19만 원)</option><option>DELUXE (39만 원)</option><option>PREMIUM (69만 원)</option><option>진단만 먼저 받고 싶어요</option>
+                </select>
+              </label>
+              <label><span>희망 오픈 시기</span>
+                <select name="오픈시기">
+                  <option value="">정해지지 않았어요</option>
+                  <option>2주 안에</option><option>1개월 안에</option><option>2~3개월 안에</option>
+                </select>
+              </label>
+              <label class="dform__full"><span>그 밖에 궁금한 점</span><textarea name="문의내용" rows="3" maxlength="2000" placeholder="자유롭게 적어 주세요"></textarea></label>
+            </div>
+          </fieldset>
+          <label class="dform__agree"><input type="checkbox" name="개인정보동의" value="동의" required> 진단 회신을 위해 입력한 정보(상호·이름·연락처)를 수집하며, 상담 종료 후 1년 이내 파기하는 데 동의합니다.</label>
+          <button class="btn btn--primary dform__submit" type="submit">진단 신청 →</button>
+          <p class="dform__msg" role="status" aria-live="polite"></p>
+        </form>
         <div class="contact__cta">
-          <a class="btn btn--primary" href="mailto:qubic@naver.com?subject=%5BDIGITAL%20DREAMERS%5D%20%EB%AC%B4%EB%A3%8C%20AI%20%EB%85%B8%EC%B6%9C%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%83%81%ED%98%B8%3A%20%0A%EC%A7%80%EC%97%AD%3A%20%0A%EC%97%85%EC%A2%85%3A%20%0A%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%C2%B7SNS%20%EC%A3%BC%EC%86%8C(%EC%9E%88%EC%9C%BC%EB%A9%B4)%3A%20%0A">이메일로 진단 신청 →</a>
           <a class="btn btn--ghost" href="https://www.instagram.com/bobly1005" target="_blank" rel="noopener">인스타 DM @bobly1005</a>
         </div>
       </div>
@@ -354,6 +409,52 @@
           tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
           cases.forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-case') === id); });
         });
+      });
+    })();
+
+    // 진단 신청 폼 → 구글 설문지로 전송 (응답은 구글 설문지·시트에 쌓이고 메일 알림)
+    (function () {
+      // 구글 설문지 연결 정보: 설문지 ID와 각 칸의 entry 번호
+      var GFORM = {
+        id: '',          // 예) 1FAIpQLSe...  (비어 있으면 메일 앱으로 대신 보냄)
+        entry: {}        // 예) { '상호': 'entry.123456', ... }
+      };
+      var FIELDS = ['상호','이름','이메일','연락처','지역','업종','현재채널','목적','AI질문','강점','필수메뉴','분위기','패키지','오픈시기','문의내용','개인정보동의'];
+      var f = document.getElementById('dform');
+      if (!f) return;
+      var msg = f.querySelector('.dform__msg');
+      var btn = f.querySelector('.dform__submit');
+      var LABEL = btn.textContent;
+      function val(name) {
+        var els = f.querySelectorAll('[name="' + name + '"]');
+        var out = [];
+        els.forEach(function (el) {
+          if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
+          if (el.value.trim()) out.push(el.value.trim());
+        });
+        return out.join(', ');
+      }
+      function say(text, cls) { msg.textContent = text; msg.className = 'dform__msg ' + (cls || ''); }
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (f.querySelector('[name="_honey"]').value) return; // 스팸 봇
+        if (!f.checkValidity()) { f.reportValidity(); return; }
+        if (!val('목적')) { say('홈페이지로 이루고 싶은 것을 하나 이상 골라 주세요.', 'is-err'); f.querySelector('[name="목적"]').focus(); return; }
+        var data = {};
+        FIELDS.forEach(function (k) { data[k] = val(k); });
+
+        if (!GFORM.id) { // 설문지 연결 전: 메일 앱으로 내용 채워서 열기
+          var body = FIELDS.map(function (k) { return k + ': ' + data[k]; }).join('\n');
+          location.href = 'mailto:qubic@naver.com?subject=' + encodeURIComponent('[DIGITAL DREAMERS] 진단 신청 - ' + data['상호']) + '&body=' + encodeURIComponent(body);
+          return;
+        }
+        var params = new URLSearchParams();
+        FIELDS.forEach(function (k) { if (GFORM.entry[k]) params.append(GFORM.entry[k], data[k]); });
+        btn.disabled = true; btn.textContent = '보내는 중…'; say('');
+        fetch('https://docs.google.com/forms/d/e/' + GFORM.id + '/formResponse', { method: 'POST', mode: 'no-cors', body: params })
+          .then(function () { f.reset(); say('신청이 접수됐어요. 2~3일 안에 이메일로 진단 결과를 보내 드릴게요.', 'is-ok'); })
+          .catch(function () { say('전송이 잠시 안 되고 있어요. 인스타 DM이나 qubic@naver.com으로 연락 주세요.', 'is-err'); })
+          .then(function () { btn.disabled = false; btn.textContent = LABEL; });
       });
     })();
   </script>
