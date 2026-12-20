@@ -9,7 +9,8 @@
 .art-stack figure { margin: 0; padding: 10px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 30px 60px -36px rgba(30, 42, 68, .55); }
 .art-stack__main { transform: rotate(-2deg); width: 78%; }
 .art-stack__sub { position: absolute; right: 0; bottom: 0; width: 46%; transform: rotate(3deg); }
-.art-stack__cap { position: absolute; left: 0; right: 0; top: 100%; margin: 18px 0 0; text-align: center; font-family: var(--serif-en); font-style: italic; font-size: .95rem; color: var(--ink-3); }
+.art-stack__cap { position: absolute; left: 0; right: 0; top: 100%; margin: 18px 0 0; text-align: center; font-family: var(--serif-en); font-style: italic; font-size: 1.05rem; color: var(--ink-2); }
+.art-stack__cap b { font-family: var(--sans); font-style: normal; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .78em; color: var(--ink); margin-left: 2px; }
 
 /* 화풍 갤러리 */
 .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
