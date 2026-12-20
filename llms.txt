@@ -57,6 +57,12 @@
 - 맞춤 원화 제작 (Custom Acrylic Painting): 거실·현관·침실 등 공간과 이야기에 맞춘 1:1 아크릴 원화 커미션
 - 브랜드·작가 홈페이지 제작 의뢰: 포트폴리오 및 전시 아카이브 정적 웹페이지 제작
 
+## DIGITAL DREAMERS (Web Studio)
+- 화가 유화가 운영하는 홈페이지 제작 스튜디오 DIGITAL DREAMERS(디지털 드리머스): "예술과 기술이 만나, 꿈꾸는 브랜드가 발견되는 곳"
+- AI 검색(챗GPT·제미나이·네이버 AI)이 읽고 인용하기 좋은 구조로 소규모 브랜드·병원·학원·공방·전문직·작가 홈페이지 제작
+- 패키지: STANDARD 원페이지 19만 원(7일) / DELUXE 포트폴리오 갤러리 39만 원(14일) / PREMIUM 브랜드 홈페이지 69만 원(21일)
+- 상세: https://bobly2030.github.io/web/
+
 ## Frequently Asked Questions
 - 원화 구매 및 배송: 일반 캔버스 원화는 액자 없이 모서리까지 마감되어 바로 걸 수 있으며 배송비가 포함되어 있습니다. 작은 소품용 그림(25x25cm, 30x30cm) 5점은 원목 액자가 포함되어 있습니다.
 - 공간별 그림 추천: 현관은 밝고 환영하는 느낌의 Hope(10호)·Playful Moments(10호), 거실은 대표작 30호(Serenade of Stillness, Whispers of the Lotus)나 15호(Harmony in Nature, Peaceful Stretch), 20호 연꽃 시리즈를 추천합니다.
