@@ -55,6 +55,7 @@
   ]
 }
   </script>
+  <script src="../analytics.js?v=1"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문 바로가기</a>
@@ -388,7 +389,7 @@
         FIELDS.forEach(function (k) { if (GFORM.entry[k]) params.append(GFORM.entry[k], data[k]); });
         btn.disabled = true; btn.textContent = '보내는 중…'; say('');
         fetch('https://docs.google.com/forms/d/e/' + GFORM.id + '/formResponse', { method: 'POST', mode: 'no-cors', body: params })
-          .then(function () { f.reset(); say('의뢰서가 접수됐어요. 2~3일 안에 이메일로 답장드릴게요. 참고 사진은 그 메일에 회신으로 보내 주세요.', 'is-ok'); })
+          .then(function () { if (window.asTrack) asTrack('generate_lead', { form_name: 'commission' }); f.reset(); say('의뢰서가 접수됐어요. 2~3일 안에 이메일로 답장드릴게요. 참고 사진은 그 메일에 회신으로 보내 주세요.', 'is-ok'); })
           .catch(function () { say('전송이 잠시 안 되고 있어요. 인스타 DM이나 bobly2030@gmail.com으로 연락 주세요.', 'is-err'); })
           .then(function () { btn.disabled = false; btn.textContent = LABEL; });
       });
