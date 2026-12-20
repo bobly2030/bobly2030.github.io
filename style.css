@@ -2069,3 +2069,9 @@ body.menu-open .site-header {
   font-size: 0.94rem;
   line-height: 1.75;
 }
+
+/* 모바일 푸터: 메뉴 6개만 가운데 정렬 */
+@media (max-width: 640px) {
+  .site-footer__nav { width: 100%; }
+  .site-footer__nav ul { justify-content: center; }
+}
