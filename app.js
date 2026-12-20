@@ -799,7 +799,7 @@
       '',
       '감사합니다.'
     ].join('\n');
-    return 'mailto:qubic@naver.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    return 'mailto:bobly2030@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
   function fillModal(w, ids, idx) {
