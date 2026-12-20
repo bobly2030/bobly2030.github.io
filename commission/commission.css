@@ -31,10 +31,7 @@
 @media (max-width: 640px) {
   .contact h2.one-line { white-space: nowrap; font-size: clamp(1.3rem, 6.2vw, 1.9rem); }
 }
-/* 로고 → 메인 페이지 링크: 마우스를 올리면 누를 수 있다는 느낌 */
-.top .logo { padding: 4px 12px 4px 4px; margin-left: -4px; border-radius: 999px; transition: background-color .25s, box-shadow .25s; }
-.top .logo .logo__mark { transition: transform .25s, box-shadow .25s; }
-.top .logo .logo__text, .top .logo .logo__text small { transition: color .25s; }
-.top .logo:hover, .top .logo:focus-visible { background: rgba(158, 42, 43, .08); box-shadow: 0 0 0 1px rgba(158, 42, 43, .18); }
-.top .logo:hover .logo__mark, .top .logo:focus-visible .logo__mark { transform: scale(1.08) rotate(-4deg); box-shadow: 0 6px 14px -6px rgba(158, 42, 43, .5); }
-.top .logo:hover .logo__text, .top .logo:hover .logo__text small, .top .logo:focus-visible .logo__text { color: var(--scarlet); }
+/* 로고 → 메인 페이지 링크: 마우스를 올리면 글자가 스칼렛색·굵게 */
+.top .logo .logo__text, .top .logo .logo__text small { transition: color .2s, -webkit-text-stroke-width .2s; }
+.top .logo:hover .logo__text, .top .logo:focus-visible .logo__text, .top .logo:active .logo__text { color: var(--scarlet); -webkit-text-stroke: .6px var(--scarlet); }
+.top .logo:hover .logo__text small, .top .logo:focus-visible .logo__text small, .top .logo:active .logo__text small { color: var(--scarlet); -webkit-text-stroke: .3px var(--scarlet); }
