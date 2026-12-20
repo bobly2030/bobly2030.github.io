@@ -256,3 +256,6 @@ ul, ol { list-style: none; }
   .chat { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn:hover { transform: none; } }
+@media (min-width: 900px) {
+  .contact__lead { max-width: none; white-space: nowrap; }
+}
