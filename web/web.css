@@ -140,7 +140,7 @@ ul, ol { list-style: none; }
 
 /* Plans */
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
-.plan { position: relative; padding: 30px 26px; border-radius: var(--radius); background: var(--white); border: 1px solid rgba(30, 42, 68, .14); }
+.plan { display: flex; flex-direction: column; position: relative; padding: 30px 26px; border-radius: var(--radius); background: var(--white); border: 1px solid rgba(30, 42, 68, .14); }
 .plan--best { border: 2px solid var(--navy); box-shadow: 0 30px 50px -34px rgba(30, 42, 68, .55); }
 .plan__badge { position: absolute; top: -12px; right: 20px; padding: 3px 12px; border-radius: 999px; background: var(--scarlet); color: #fff; font-size: .74rem; font-weight: 700; }
 .plan__tier { font-size: .72rem; font-weight: 800; letter-spacing: .18em; color: var(--ink-3); }
@@ -151,6 +151,8 @@ ul, ol { list-style: none; }
 .plan ul { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
 .plan li { position: relative; padding-left: 16px; font-size: .9rem; color: var(--ink-2); }
 .plan li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--scarlet); }
+.plan__cta { margin-top: auto; width: 100%; }
+.plan ul { margin-bottom: 22px; }
 .plans__note { margin-top: 22px; font-size: .84rem; color: var(--ink-2); }
 
 /* Steps */
