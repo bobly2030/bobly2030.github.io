@@ -15,6 +15,7 @@
       hole: '30호',
       size: '30호 (72.7 x 90.9cm)',
       price: '250만 원',
+      expo: 'Artexpo New York 2025',
       img: 'images/serenade_of_stillness.jpg',
       cats: ['featured', 'lotus'],
       quoteEn: 'Amidst floating lotus leaves, she savors the quiet melody of nature—where time slows, and serenity lingers in every sip.',
@@ -32,6 +33,7 @@
       hole: '30호',
       size: '30호 (72.7 x 90.9cm)',
       price: '250만 원',
+      expo: 'Artexpo New York 2025',
       img: 'images/whispers_of_the_lotus.jpg',
       cats: ['featured', 'lotus'],
       quoteEn: 'Among the lotus blooms, she listens—not just to the words on the pages, but to the gentle murmurs of nature, the unspoken poetry of stillness.',
@@ -655,6 +657,13 @@
       '<span class="work-card__award-name" aria-hidden="true">' + p.slice(1, -1).join(' ') + '</span></p>';
   }
 
+  function expoBadge(expo) {
+    var p = expo.split(' '), year = p.pop();
+    return '<p class="work-card__award work-card__award--expo" aria-label="' + expo + ' 전시작">' +
+      '<span class="work-card__award-top" aria-hidden="true">🗽 ' + year + ' · 해외 전시작</span>' +
+      '<span class="work-card__award-name" aria-hidden="true">' + p.join(' ') + '</span></p>';
+  }
+
   function renderWorks(animate) {
     var grid = $('#works-grid');
     var list = WORKS.filter(function (w) { return state.filter === 'all' || w.cats.indexOf(state.filter) !== -1; });
@@ -675,6 +684,7 @@
             '<h3 class="work-card__en">' + w.en + '</h3>' +
             '<p class="work-card__ko">' + w.ko + '</p>' +
             (w.award ? awardBadge(w.award) : '') +
+            (w.expo ? expoBadge(w.expo) : '') +
             '<p class="work-card__foot"><span class="work-card__size">' + w.hole + ' · ' + dimOf(w) + '</span><span class="work-card__price' + (w.sold ? ' work-card__price--sold' : '') + '">' + (w.sold ? 'Sold Out' : (w.origPrice ? '<del class="work-card__price-orig">' + w.origPrice + '</del> ' + w.price : w.price)) + '</span></p>' +
           '</div>' +
         '</a>' +
@@ -806,7 +816,7 @@
     $('#modal-total').textContent = WORKS.length;
     $('#modal-tags').innerHTML = w.cats.map(function (c) {
       return '<span class="modal__tag">' + TAG_LABEL[c] + '</span>';
-    }).join('') + (w.award ? '<span class="modal__tag modal__tag--award">🏆 ' + w.award + '</span>' : '');
+    }).join('') + (w.award ? '<span class="modal__tag modal__tag--award">🏆 ' + w.award + '</span>' : '') + (w.expo ? '<span class="modal__tag modal__tag--expo">🗽 ' + w.expo + ' 전시작</span>' : '');
     $('#modal-title').textContent = w.en;
     $('#modal-ko').textContent = w.ko;
     $('#modal-size').textContent = w.size;
@@ -820,7 +830,7 @@
       quoteEl.innerHTML = '';
     }
 
-    $('#modal-desc').innerHTML = (w.award ? '<p class="modal__award">🏆 <strong>수상 이력</strong> · ' + w.award + ' (2023.08.28)</p>' : '') + w.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+    $('#modal-desc').innerHTML = (w.expo ? '<p class="modal__award modal__award--expo">🗽 <strong>해외 전시</strong> · ' + w.expo + ' 전시작 (뉴욕 Pier 36, 2025.04.03 — 04.06)</p>' : '') + (w.award ? '<p class="modal__award">🏆 <strong>수상 이력</strong> · ' + w.award + ' (2023.08.28)</p>' : '') + w.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
     $('#modal-inquire').href = buildMailto(w);
     var noteEl = $('#modal-note');
     if (noteEl) {
