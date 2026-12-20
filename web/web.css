@@ -88,9 +88,9 @@ ul, ol { list-style: none; }
 .brandline__tag { margin-top: 10px; font-family: var(--serif-ko); font-size: clamp(1rem, 1.5vw, 1.15rem); color: var(--ink-2); }
 .hero__title { font-weight: 800; letter-spacing: -0.03em; line-height: 1.18; }
 .hero__title > span { display: block; }
-.hero__t1 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; color: var(--ink-2); letter-spacing: -0.01em; margin-bottom: 8px; }
-.hero__t2 { font-size: clamp(2.6rem, 5.4vw, 4.2rem); }
-.hero__t3 { font-size: clamp(1.9rem, 3.8vw, 3rem); }
+.hero__t1 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 700; color: var(--ink-2); letter-spacing: -0.02em; margin-bottom: 6px; text-align: left; }
+.hero__t2 { font-size: clamp(2.6rem, 5.4vw, 4.2rem); text-align: center; }
+.hero__t3 { font-size: clamp(1.9rem, 3.8vw, 3rem); text-align: right; }
 .hero__title em { font-style: normal; color: var(--scarlet); }
 .hero__lead { margin-top: 22px; max-width: 560px; font-size: 1.02rem; color: var(--ink-2); line-height: 1.85; }
 .hero__cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
@@ -200,7 +200,7 @@ ul, ol { list-style: none; }
   .logo__mark { width: 32px; height: 32px; }
   .logo__text { font-size: .84rem; letter-spacing: .1em; white-space: nowrap; }
   .logo__text small { display: none; }
-  .hero__t1 { font-size: 1.05rem; margin-bottom: 6px; }
+  .hero__t1 { font-size: 1.3rem; margin-bottom: 4px; }
   .hero__t2 { font-size: clamp(2.2rem, 10vw, 2.7rem); }
   .hero__t3 { font-size: clamp(1.6rem, 7.2vw, 2rem); }
   .brandline__tag { font-size: .98rem; line-height: 1.6; }
