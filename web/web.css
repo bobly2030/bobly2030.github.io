@@ -99,7 +99,8 @@ ul, ol { list-style: none; }
 .chat { padding: 22px; border-radius: 22px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 30px 60px -36px rgba(30, 42, 68, .45); }
 .chat__tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
 .chat__tabs button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font: inherit; font-size: .78rem; font-weight: 600; color: var(--ink-2); cursor: pointer; }
-.chat__tabs button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.chat__tabs button[aria-selected="true"] { background: #B5566A; border-color: #B5566A; color: #fff; }
+.chat__tabs button:hover { border-color: #B5566A; }
 .case { display: none; }
 .case.is-on { display: block; }
 .q, .a { padding: 14px 16px; border-radius: 16px; font-size: .92rem; line-height: 1.65; }
