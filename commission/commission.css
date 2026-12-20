@@ -28,3 +28,6 @@
   .gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; }
 }
 .top__nav a { white-space: nowrap; }
+@media (max-width: 640px) {
+  .contact h2.one-line { white-space: nowrap; font-size: clamp(1.3rem, 6.2vw, 1.9rem); }
+}
