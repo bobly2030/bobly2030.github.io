@@ -92,6 +92,7 @@ ul, ol { list-style: none; }
 .hero__t1 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 700; color: var(--ink-2); letter-spacing: -0.02em; margin-bottom: 4px; }
 .hero__t2 { font-size: clamp(2.6rem, 5.4vw, 4.2rem); }
 .hero__t3 { font-size: clamp(1.9rem, 3.8vw, 3rem); }
+.hero__gap { display: block; height: .7em; }
 .hero__title em { font-style: normal; color: var(--scarlet); }
 .hero__lead { margin-top: 22px; max-width: 560px; font-size: 1.02rem; color: var(--ink-2); line-height: 1.85; }
 .hero__cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
@@ -132,6 +133,7 @@ ul, ol { list-style: none; }
 .case-study__img { padding: 12px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 30px 60px -40px rgba(30, 42, 68, .5); transform: rotate(-1.5deg); }
 .case-study h2 { margin-top: 6px; }
 .case-study__lead { margin-top: 14px; color: var(--ink-2); }
+.case-study__more { margin-top: 26px; display: flex; justify-content: center; }
 .checks { margin: 22px 0 28px; display: grid; gap: 10px; }
 .checks li { position: relative; padding-left: 28px; font-size: .95rem; }
 .checks li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--mustard); color: var(--navy); font-size: .72rem; font-weight: 800; margin-top: 3px; }
