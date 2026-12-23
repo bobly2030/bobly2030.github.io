@@ -1137,10 +1137,7 @@
       f.title = btn.getAttribute('aria-label') || 'YouTube video';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
-      var box = document.createElement('div');
-      box.className = 'film__media';
-      box.appendChild(f);
-      btn.replaceWith(box);
+      btn.replaceWith(f);
       if (window.asTrack) { try { window.asTrack('video_play', { video_id: id }); } catch (e) {} }
     });
   });
