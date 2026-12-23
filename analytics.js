@@ -37,6 +37,8 @@
       var subj = '';
       try { subj = decodeURIComponent((href.split('subject=')[1] || '').split('&')[0]); } catch (err) {}
       asTrack('contact_email_click', { link_text: text(a), email_subject: subj.slice(0, 100) });
+    } else if (/kmong\.com/.test(href)) {
+      asTrack('kmong_click', { link_text: text(a), link_url: href });
     } else if (/instagram\.com/.test(href)) {
       asTrack('instagram_click', { link_text: text(a), link_url: href });
     } else if (/youtube\.com|litt\.ly|blog\.naver/.test(href)) {
