@@ -2087,7 +2087,9 @@ body.menu-open .site-header {
 .film__icon { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: rgba(255, 253, 249, .92); color: var(--scarlet); display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.25); transition: transform .3s var(--ease); }
 .film__icon svg { width: 24px; height: 24px; margin-left: 3px; }
 .film__play:hover .film__icon { transform: scale(1.08); }
-.film__frame { width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 14px; display: block; background: var(--ink); }
+.film__media { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: var(--ink); box-shadow: var(--shadow-sm); }
+/* 영상 위아래 검은 여백이 보이지 않게 살짝 확대해 잘라 냄 */
+.film__frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; transform: scale(1.13); transform-origin: center; }
 .film__title { margin: 16px 0 4px; font-family: var(--serif); font-size: 1.25rem; color: var(--ink); }
 .film__desc { margin: 0; font-size: .9rem; color: var(--ink-2); line-height: 1.55; }
 .films__more { margin: 36px 0 0; text-align: center; }
