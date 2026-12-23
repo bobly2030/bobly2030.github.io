@@ -1125,3 +1125,20 @@
     init();
   }
 })();
+
+/* Moving Paintings: load the YouTube player only when a card is tapped */
+(function () {
+  document.querySelectorAll('.film__play[data-yt]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-yt');
+      var f = document.createElement('iframe');
+      f.className = 'film__frame';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+      f.title = btn.getAttribute('aria-label') || 'YouTube video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      btn.replaceWith(f);
+      if (window.asTrack) { try { window.asTrack('video_play', { video_id: id }); } catch (e) {} }
+    });
+  });
+})();

@@ -2075,3 +2075,28 @@ body.menu-open .site-header {
   .site-footer__nav { width: 100%; }
   .site-footer__nav ul { justify-content: center; }
 }
+
+/* ───────────── Moving Paintings (YouTube Shorts) ───────────── */
+.films { background: var(--bg); border-top: 1px solid var(--line); }
+.films__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.film__play { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--ink); cursor: pointer; box-shadow: var(--shadow-sm); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.film__play img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
+.film__play:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.film__play:hover img { transform: scale(1.04); }
+.film__play:focus-visible { outline: 2px solid var(--scarlet); outline-offset: 3px; }
+.film__icon { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: rgba(255, 253, 249, .92); color: var(--scarlet); display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.25); transition: transform .3s var(--ease); }
+.film__icon svg { width: 24px; height: 24px; margin-left: 3px; }
+.film__play:hover .film__icon { transform: scale(1.08); }
+.film__frame { width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 14px; display: block; background: var(--ink); }
+.film__title { margin: 16px 0 4px; font-family: var(--serif); font-size: 1.25rem; color: var(--ink); }
+.film__desc { margin: 0; font-size: .9rem; color: var(--ink-2); line-height: 1.55; }
+.films__more { margin: 36px 0 0; text-align: center; }
+.films__more a { display: inline-block; padding: 12px 26px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; transition: background .3s, color .3s, border-color .3s; }
+.films__more a:hover { background: var(--scarlet); border-color: var(--scarlet); color: var(--white); }
+@media (max-width: 960px) { .films__list { grid-template-columns: repeat(2, 1fr); gap: 22px; } }
+@media (max-width: 640px) {
+  .films__list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: calc(var(--gutter) / 2); gap: 14px; margin: 0 calc(var(--gutter) / -2); padding: 0 calc(var(--gutter) / 2) 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .films__list::-webkit-scrollbar { display: none; }
+  .film { flex: 0 0 62%; scroll-snap-align: start; }
+  .film__title { font-size: 1.1rem; }
+}
