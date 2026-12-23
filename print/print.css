@@ -1,0 +1,45 @@
+/* 인쇄물 디자인 페이지 — web.css 틀 + 포트폴리오 갤러리 */
+.brandline__name { color: var(--scarlet); }
+
+.pr-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 4px; }
+.pr-tags li { padding: 6px 14px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-size: .88rem; color: var(--ink-2); }
+
+.pr-hero { margin: 0; }
+.pr-hero img { width: 100%; max-width: 560px; margin-inline: auto; filter: drop-shadow(0 30px 40px rgba(30, 42, 68, .18)); }
+
+.pr-group + .pr-group { margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--line); }
+.pr-group__head { margin-bottom: 22px; }
+.pr-group__head h3 { font-size: 1.3rem; font-weight: 800; }
+.pr-group__head h3 span { font-family: var(--serif-en); color: var(--scarlet); font-size: 1.5rem; margin-right: 6px; }
+.pr-group__head p { margin-top: 4px; color: var(--ink-2); font-size: .95rem; }
+
+.pr-grid { display: grid; gap: 16px; align-items: end; }
+.pr-grid--cards { grid-template-columns: 1.6fr 1fr 1fr 1fr .7fr 1fr; }
+.pr-grid--expo { grid-template-columns: .8fr 1.3fr; }
+.pr-grid--expo figure:nth-child(n+3) { grid-column: span 1; }
+.pr-grid--space { grid-template-columns: repeat(4, 1fr); }
+.pr-grid figure { margin: 0; }
+.pr-grid img { width: 100%; border-radius: 10px; }
+.pr-grid figcaption { margin-top: 8px; font-size: .82rem; line-height: 1.5; color: var(--ink-3); text-align: center; }
+.pr-grid figcaption b { display: block; color: var(--scarlet); font-weight: 800; letter-spacing: .02em; }
+
+.pr-mailhint { margin-top: 18px; font-size: .88rem; color: var(--ink-3); }
+
+@media (max-width: 960px) {
+  .pr-grid--cards { grid-template-columns: repeat(3, 1fr); }
+  .pr-grid--space { grid-template-columns: repeat(3, 1fr); }
+  .pr-wide { grid-column: span 2; }
+  .pr-grid--expo .pr-wide { grid-column: auto; }
+}
+@media (max-width: 640px) {
+  .pr-grid--cards, .pr-grid--space { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .pr-grid--expo { grid-template-columns: 1fr; }
+  .pr-grid--cards figure:first-child, .pr-wide { grid-column: 1 / -1; }
+  .pr-hero img { max-width: 360px; }
+}
+.top__nav a { white-space: nowrap; }
+.pr-grid--expo { max-width: 880px; margin-inline: auto; }
+.hero__title .hero__t2 { font-size: clamp(2rem, 3.9vw, 3.1rem); white-space: nowrap; }
+@media (max-width: 640px) { .hero__title .hero__t2 { font-size: clamp(1.5rem, 7.4vw, 1.9rem); } }
+.pr-grid--space { align-items: start; }
+.plan__price .pr-tbd { font-size: 1.1rem; font-weight: 700; color: var(--ink-3); }
