@@ -2100,3 +2100,7 @@ body.menu-open .site-header {
   .film { flex: 0 0 62%; scroll-snap-align: start; }
   .film__title { font-size: 1.1rem; }
 }
+
+/* 작업 의뢰 카드 3개 (2026-12-24 인쇄물 디자인 추가) */
+@media (min-width: 1025px) { .commission-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1025px) and (max-width: 1240px) { .commission-grid .service-card__actions .btn { flex: 1 1 100%; } }
