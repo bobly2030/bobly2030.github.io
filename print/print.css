@@ -286,3 +286,7 @@
   .pr-board { padding: 16px; border-radius: 18px; }
   .pr-board__head { padding-bottom: 14px; margin-bottom: 16px; }
 }
+
+/* 로고 → 메인 페이지 링크: 마우스를 올리면 스칼렛색 */
+.top .logo .logo__text, .top .logo .logo__text small { transition: color .2s; }
+.top .logo:hover .logo__text, .top .logo:focus-visible .logo__text, .top .logo:hover .logo__text small, .top .logo:focus-visible .logo__text small { color: var(--scarlet); }
