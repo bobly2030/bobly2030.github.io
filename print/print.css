@@ -254,6 +254,9 @@
 }
 
 /* Packages refinement */
+.plans__note {
+  text-align: center;
+}
 .plans__subnote {
   margin-top: 14px;
   text-align: center;
