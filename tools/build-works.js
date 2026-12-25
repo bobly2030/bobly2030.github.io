@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://bobly2030.github.io/';
-const CSS_V = '20261225a';
+const CSS_V = '20261225b';
 
 const args = process.argv.slice(2);
 const draft = args.includes('--draft');

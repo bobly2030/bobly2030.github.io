@@ -5,9 +5,23 @@
   var msg = document.getElementById('wk-copied');
   if (copy) copy.addEventListener('click', function () {
     var url = copy.getAttribute('data-url');
-    var fail = function () { msg.textContent = '복사하지 못했어요. 주소: ' + url; };
-    if (!navigator.clipboard) { fail(); return; }
-    navigator.clipboard.writeText(url).then(function () { msg.textContent = '작품 링크를 복사했어요.'; }, fail);
+    var done = function () { msg.textContent = '작품 링크를 복사했어요.'; };
+    // 카톡·인스타 앱 안의 브라우저처럼 clipboard가 막힌 곳을 위한 예비 방법
+    var fallback = function () {
+      var t = document.createElement('textarea');
+      t.value = url;
+      t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.appendChild(t);
+      t.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      t.remove();
+      copy.focus({ preventScroll: true });
+      if (ok) done(); else msg.textContent = '복사하지 못했어요. 주소: ' + url;
+    };
+    if (!navigator.clipboard) { fallback(); return; }
+    navigator.clipboard.writeText(url).then(done, fallback);
   });
 
   var film = document.querySelector('.film__play[data-yt]');
