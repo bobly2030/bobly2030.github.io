@@ -673,7 +673,7 @@
       var featured = w.cats.indexOf('featured') !== -1;
       var delay = animate ? ' style="animation-delay:' + (Math.min(i, 9) * 45) + 'ms"' : '';
       return '<article class="work-card' + (animate ? ' is-entering' : '') + '"' + delay + '>' +
-        '<a class="work-card__btn" href="#work-' + w.id + '" data-work-id="' + w.id + '" aria-label="' + w.en + ' (' + w.ko + ') 작품 상세 보기">' +
+        '<a class="work-card__btn" href="works/' + w.id + '/" data-work-id="' + w.id + '" aria-label="' + w.en + ' (' + w.ko + ') 작품 상세 보기">' +
           '<figure class="work-card__media">' +
             '<img src="' + w.img + '" alt="' + w.en + ' (' + w.ko + ') — Acrylic on canvas, ' + w.size + '" width="1200" height="1500" loading="lazy" decoding="async">' +
             '<span class="work-card__no">' + pad2(w.no) + '</span>' +
@@ -832,6 +832,7 @@
 
     $('#modal-desc').innerHTML = (w.expo ? '<p class="modal__award modal__award--expo">🗽 <strong>해외 전시</strong> · ' + w.expo + ' 전시작<span class="modal__award-sub">뉴욕 Pier 36 · 2025.04.03 — 04.06</span></p>' : '') + (w.award ? '<p class="modal__award">🏆 <strong>수상 이력</strong> · ' + w.award + ' (2023.08.28)</p>' : '') + w.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
     $('#modal-inquire').href = buildMailto(w);
+    $('#modal-page').href = 'works/' + w.id + '/';
     var noteEl = $('#modal-note');
     if (noteEl) {
       var noteSpan = noteEl.querySelector('span');
@@ -952,6 +953,7 @@
     $('#works-grid').addEventListener('click', function (e) {
       var trigger = e.target.closest('[data-work-id]');
       if (!trigger) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; // 새 탭으로 열 때는 작품 페이지로
       e.preventDefault();
       openModal(trigger.getAttribute('data-work-id'));
     });

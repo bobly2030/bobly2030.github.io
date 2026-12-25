@@ -24,8 +24,8 @@
     navigator.clipboard.writeText(url).then(done, fallback);
   });
 
-  var film = document.querySelector('.film__play[data-yt]');
-  if (film) film.addEventListener('click', function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.film__play[data-yt]'), function (film) {
+    film.addEventListener('click', function () {
     var id = film.getAttribute('data-yt');
     var f = document.createElement('iframe');
     f.className = 'film__frame';
@@ -35,5 +35,6 @@
     f.allowFullscreen = true;
     film.replaceWith(f);
     if (window.asTrack) window.asTrack('video_play', { video_id: id });
+    });
   });
 })();

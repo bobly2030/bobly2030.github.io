@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://bobly2030.github.io/';
-const CSS_V = '20261225b';
+const CSS_V = '20261225c';
 
 const args = process.argv.slice(2);
 const draft = args.includes('--draft');
@@ -21,12 +21,26 @@ if (unknown.length) throw new Error('없는 작품: ' + unknown.join(', '));
 const targets = only.length ? WORKS.filter((w) => only.includes(w.id)) : WORKS;
 const built = new Set(targets.map((w) => w.id));
 
-// 그림이 움직이는 순간(유튜브 쇼츠)이 있는 작품
+// 작품별 유튜브 쇼츠(작품당 최대 2편, 앞에 적은 영상이 먼저 보인다)
 const FILMS = {
-  'coffee-time': 'WrOhrFWrhPM',
-  'playful-moments': '_FC7ZfbOTbY',
-  'yellow-umbrella': 'jTWSV3g_7N8',
-  'melody-by-the-sea': 'U2dqiGbh2X4'
+  'serenade-of-stillness': ['jZGCnBkrHtY', 'G9psMjrBqs0'],
+  'whispers-of-the-lotus': ['0MkZvwpUwUY', 'zW2d5Ay2tTk'],
+  'where-the-lotus-calls': ['9_2k3HZR3_U'],
+  'lotus-path': ['MGsjaluQhEE', 'hqcpNlLvR-0'],
+  'touch': ['YEo269J3vAg'],
+  'like-venus': ['0JuXFsE6oT0'],
+  'tree-of-stillness': ['NuN0CL4gT5Q'],
+  'harmony-in-nature': ['lQjHYOvi27w'],
+  'yellow-umbrella': ['jTWSV3g_7N8'],
+  'playful-moments': ['F-Z6kWVQe3U', '_FC7ZfbOTbY'],
+  'coffee-time': ['3li3XvIKb2I', 'QAvP1qTmKsE'],
+  'peaceful-stretch': ['kK-2vAjELzI', 'XfXtT-8nlLM'],
+  'hope': ['U2dqiGbh2X4'],
+  'connection': ['zJJ7L5hR8VA'],
+  'melody-by-the-sea': ['zUt2fi2yX7A'],
+  'the-bakers-touch': ['ARu3BzKB6lw'],
+  'baking-joy': ['NrNNTOSkKIs'],
+  'the-bread-garden': ['iSdpzSA2wMY']
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -92,7 +106,7 @@ function page(w) {
       }
     ]
   };
-  const film = FILMS[w.id];
+  const films = FILMS[w.id] || [];
 
   return `<!doctype html>
 <html lang="ko">
@@ -120,7 +134,7 @@ ${JSON.stringify(ld, null, 2).replace(/</g, '\\u003c')}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700;900&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../style.css?v=20261224a">
+  <link rel="stylesheet" href="../../style.css?v=20261225a">
   <link rel="stylesheet" href="../work.css?v=${CSS_V}">
   <script src="../../analytics.js?v=4"></script>
 </head>
@@ -161,17 +175,19 @@ ${w.expo ? `        <p class="wk-badge wk-badge--expo">${esc(w.expo)} 전시작<
       </div>
     </article>
 
-    <section class="wk-story${film ? ' wk-story--film' : ''}" aria-labelledby="wk-story-title">
+    <section class="wk-story${films.length ? ` wk-story--film${films.length > 1 ? ' wk-story--two' : ''}` : ''}" aria-labelledby="wk-story-title">
       <div class="wk-story__text">
         <h2 id="wk-story-title">그림 이야기</h2>
 ${w.quoteKo ? `        <blockquote class="wk-quote">${esc(w.quoteKo)}</blockquote>\n` : ''}${w.desc.map((p) => `        <p>${esc(p)}</p>`).join('\n')}
       </div>
-${film ? `      <div class="wk-film">
-        <button class="film__play" type="button" data-yt="${film}" aria-label="${esc(w.en)} 영상 재생">
-          <img src="https://i.ytimg.com/vi/${film}/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${film}/hqdefault.jpg'" alt="" loading="lazy" width="270" height="480">
-          <span class="film__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
-        </button>
-        <p>그림이 움직이는 순간</p>
+${films.length ? `      <div class="wk-films${films.length > 1 ? ' wk-films--two' : ''}">
+        <h2>작품 영상</h2>
+        <div class="wk-films__list">
+${films.map((id, i) => `          <button class="film__play" type="button" data-yt="${id}" aria-label="${esc(w.en)} 영상${films.length > 1 ? ` ${i + 1}` : ''} 재생">
+            <img src="https://i.ytimg.com/vi/${id}/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'" alt="" loading="lazy" width="270" height="480">
+            <span class="film__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+          </button>`).join('\n')}
+        </div>
       </div>\n` : ''}    </section>
 
     <section class="wk-more" aria-labelledby="wk-more-title">

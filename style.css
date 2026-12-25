@@ -1730,6 +1730,8 @@ body.menu-open .site-header {
 .modal__note svg { flex: none; margin-top: 2px; color: var(--sage); }
 .modal__actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
 .modal__actions .btn { padding: 13px 24px; font-size: 0.82rem; }
+.modal__page { margin-top: 16px; font-size: 0.86rem; }
+.modal__page a { color: var(--scarlet); text-decoration: underline; text-underline-offset: 4px; }
 .modal__pager {
   margin-top: 26px;
   padding-top: 18px;

@@ -31,7 +31,9 @@
 .wk h2 { margin: 0 0 22px; font-family: var(--title-ko); font-size: 1.5rem; font-weight: 700; }
 .wk-story p { margin: 0 0 1.2em; font-size: 1.02rem; line-height: 2; color: var(--ink-2); }
 .wk-quote { margin: 0 0 28px; font-family: "Gowun Batang", serif; font-size: 1.28rem; line-height: 1.8; color: var(--ink); }
-.wk-film p { margin: 14px 0 0; text-align: center; font-size: .92rem; line-height: 1.5; }
+.wk-story--two { grid-template-columns: minmax(0, 1fr) 436px; }
+.wk-films__list { display: grid; gap: 16px; }
+.wk-films--two .wk-films__list { grid-template-columns: 1fr 1fr; }
 
 .wk-more { margin-top: 72px; padding-top: 64px; border-top: 1px solid var(--line); }
 .wk-more ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
@@ -52,7 +54,8 @@
   .wk-actions .btn { flex: 1 1 140px; padding-inline: 16px; }
   .wk-story { margin-top: 48px; padding-top: 44px; }
   .wk-story--film { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .wk-film { width: min(240px, 70%); margin-inline: auto; }
+  .wk-films__list { width: min(240px, 70%); }
+  .wk-films--two .wk-films__list { width: 100%; max-width: 480px; gap: 12px; }
   .wk-quote { font-size: 1.12rem; }
   .wk-more { margin-top: 48px; padding-top: 44px; }
   .wk-more ul { gap: 14px; }
