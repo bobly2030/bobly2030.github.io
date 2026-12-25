@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://bobly2030.github.io/';
-const CSS_V = '20261225d';
+const CSS_V = '20261225e';
 
 const args = process.argv.slice(2);
 const draft = args.includes('--draft');
@@ -42,7 +42,13 @@ const FILMS = {
   'baking-joy': ['NrNNTOSkKIs'],
   'the-bread-garden': ['iSdpzSA2wMY'],
   'the-way-to-you': ['ig:C0kY08XSkLj'],
-  'fanfare-1-festival-of-my-life': ['ig:CpjAw7ujSvP']
+  'fanfare-1-festival-of-my-life': ['ig:CpjAw7ujSvP'],
+  'walk-with-scarlet-and-cat': ['ig:C5UrrrNRngG']
+};
+
+// 영상 대신 작업 과정 사진이 있는 작품(images/works/ 안의 파일 이름)
+const PROCESS = {
+  'lovely-kitty': 'process-lovely-kitty.jpg'
 };
 
 // 그림 속 소재. 제목·설명·본문의 '소재' 칸에 함께 쓴다(검색하는 말에 맞추되 그림에 있는 것만 적는다)
@@ -148,6 +154,8 @@ function page(w) {
     ]
   };
   const films = FILMS[w.id] || [];
+  const process = films.length ? null : PROCESS[w.id];
+  const processSize = process && imageSize('images/works/' + process);
 
   return `<!doctype html>
 <html lang="ko">
@@ -217,7 +225,7 @@ ${w.expo ? `        <p class="wk-badge wk-badge--expo">${esc(w.expo)} 전시작<
       </div>
     </article>
 
-    <section class="wk-story${films.length ? ` wk-story--film${films.length > 1 ? ' wk-story--two' : ''}` : ''}" aria-labelledby="wk-story-title">
+    <section class="wk-story${films.length || process ? ` wk-story--film${films.length > 1 || process ? ' wk-story--two' : ''}` : ''}" aria-labelledby="wk-story-title">
       <div class="wk-story__text">
         <h2 id="wk-story-title">그림 이야기</h2>
 ${w.quoteKo ? `        <blockquote class="wk-quote">${esc(w.quoteKo)}</blockquote>\n` : ''}${w.desc.map((p) => `        <p>${esc(p)}</p>`).join('\n')}
@@ -230,6 +238,9 @@ ${films.map((id, i) => `          <button class="film__play" type="button" ${id.
             <span class="film__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
           </button>`).join('\n')}
         </div>
+      </div>\n` : ''}${process ? `      <div class="wk-process">
+        <h2>작업 과정</h2>
+        <img src="../../images/works/${process}" alt="${esc(`${w.en} (${koName(w)}) 스케치부터 완성까지의 작업 과정`)}" width="${processSize.w}" height="${processSize.h}" loading="lazy">
       </div>\n` : ''}    </section>
 
     <section class="wk-more" aria-labelledby="wk-more-title">
