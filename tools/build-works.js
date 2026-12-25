@@ -41,7 +41,8 @@ const FILMS = {
   'the-bakers-touch': ['ARu3BzKB6lw'],
   'baking-joy': ['NrNNTOSkKIs'],
   'the-bread-garden': ['iSdpzSA2wMY'],
-  'the-way-to-you': ['ig:C0kY08XSkLj']
+  'the-way-to-you': ['ig:C0kY08XSkLj'],
+  'fanfare-1-festival-of-my-life': ['ig:CpjAw7ujSvP']
 };
 
 // 그림 속 소재. 제목·설명·본문의 '소재' 칸에 함께 쓴다(검색하는 말에 맞추되 그림에 있는 것만 적는다)
