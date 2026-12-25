@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bobly2030.github.io/</loc>
     <lastmod>2026-12-25</lastmod>
@@ -24,190 +24,161 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- works:start -->
   <url>
     <loc>https://bobly2030.github.io/works/serenade-of-stillness/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/serenade_of_stillness.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/whispers-of-the-lotus/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/whispers_of_the_lotus.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/where-the-lotus-calls/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/where_the_lotus_calls.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/lotus-path/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/lotus_path.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/touch/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/touch.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/like-venus/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/like_venus.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/tree-of-stillness/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/tree_of_stillness.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/harmony-in-nature/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/harmony_in_nature.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/yellow-umbrella/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/yellow_umbrella.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/playful-moments/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/playful_moments.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/coffee-time/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/coffee_time.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/peaceful-stretch/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/peaceful_stretch.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/hope/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/hope.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/prayer/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/prayer.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/connection/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/connection.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/melody-by-the-sea/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/melody_by_the_sea.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/picnic/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/picnic.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/a-dream-embroidered-with-stars/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/a_dream_embroidered_with_stars.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/the-bakers-touch/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/the_bakers_touch.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/baking-joy/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/baking_joy.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/the-bread-garden/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/the_bread_garden.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/the-way-to-you/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/the_way_to_you.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/dreams-carried-by-the-wind/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/dreams_carried_by_the_wind.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/mystical-voyage-with-butterfly/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/mystical_voyage_with_butterfly.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/fanfare-1-festival-of-my-life/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/fanfare_1_festival_of_my_life.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/fanfare-2-bloom-like-wild-flowers/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/fanfare_2_bloom_like_wild_flowers.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/lovely-kitty/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/lovely_kitty.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/cozy-greeting/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/cozy_greeting.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/road-to-dream/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/road_to_dream.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/walk-with-scarlet-and-cat/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/walk_with_scarlet_and_cat.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bobly2030.github.io/works/with-you/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://bobly2030.github.io/images/with_you.jpg</image:loc></image:image>
   </url>
+  <!-- works:end -->
 </urlset>

@@ -42,6 +42,43 @@ const FILMS = {
   'the-bread-garden': ['iSdpzSA2wMY']
 };
 
+// 그림 속 소재. 제목·설명·본문의 '소재' 칸에 함께 쓴다(검색하는 말에 맞추되 그림에 있는 것만 적는다)
+const SUBJECTS = {
+  'serenade-of-stillness': ['연꽃', '고양이', '커피'],
+  'whispers-of-the-lotus': ['연꽃', '고양이', '책'],
+  'where-the-lotus-calls': ['연꽃', '고양이'],
+  'lotus-path': ['연꽃', '고양이'],
+  'touch': ['연꽃'],
+  'like-venus': ['연꽃'],
+  'tree-of-stillness': ['요가', '고양이'],
+  'harmony-in-nature': ['요가', '고양이', '나무'],
+  'yellow-umbrella': ['노란 우산', '고양이', '눈'],
+  'playful-moments': ['고양이'],
+  'coffee-time': ['커피'],
+  'peaceful-stretch': ['요가', '고양이'],
+  'hope': ['바다', '고양이'],
+  'prayer': ['기도', '고양이', '들판'],
+  'connection': ['어린 왕자', '나무'],
+  'melody-by-the-sea': ['바다', '조가비', '고양이'],
+  'picnic': ['피크닉', '고양이'],
+  'a-dream-embroidered-with-stars': ['오로라', '밤하늘', '꽃'],
+  'the-bakers-touch': ['빵', '고양이'],
+  'baking-joy': ['빵', '고양이'],
+  'the-bread-garden': ['빵', '어린 왕자', '고양이'],
+  'the-way-to-you': ['꽃바구니', '산책'],
+  'dreams-carried-by-the-wind': ['자전거', '꽃', '구름'],
+  'mystical-voyage-with-butterfly': ['나비', '자전거'],
+  'fanfare-1-festival-of-my-life': ['트럼펫', '노란 꽃'],
+  'fanfare-2-bloom-like-wild-flowers': ['들꽃', '트럼펫'],
+  'lovely-kitty': ['고양이'],
+  'cozy-greeting': ['고양이'],
+  'road-to-dream': ['꽃바구니', '나무'],
+  'walk-with-scarlet-and-cat': ['고양이', '산책'],
+  'with-you': ['강아지', '산책']
+};
+WORKS.forEach((w) => { if (!SUBJECTS[w.id]) throw new Error('SUBJECTS에 소재를 적어 주세요: ' + w.id); });
+
+const koName = (w) => w.ko.split(' · ')[0]; // '팡파레 1 · The Festival…'처럼 영문이 붙은 제목 정리
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pad = (n) => String(n).padStart(2, '0');
 const won = (p) => Number(p.replace(/[^0-9]/g, '')) * 10000;
@@ -77,8 +114,9 @@ function page(w) {
   const og = `images/works/og-${w.id}.jpg`;
   const ogImg = fs.existsSync(path.join(ROOT, og)) ? og : w.img;
   const first = w.desc[0].split(/(?<=[.요다])\s/)[0];
-  const desc = `${w.ko}(${w.en}). ${first} 작가 Youhwa의 아크릴 원화, ${w.size}.`;
-  const title = `${w.ko} ${w.en} · ${w.hole} 아크릴 원화 | Artful Scarlet`;
+  const subjects = SUBJECTS[w.id];
+  const desc = `${subjects.join('·')} 그림 '${koName(w)}(${w.en})'. ${first} 작가 Youhwa의 아크릴 원화, ${w.size}.`;
+  const title = `${koName(w)} (${w.en}) | ${subjects.slice(0, 2).join('·')} 그림 원화 - Youhwa`;
   const small = w.cats.includes('small');
   const price = w.sold ? 'Sold Out (소장 완료)'
     : (w.origPrice ? `<del>${w.origPrice}</del> ${w.price}` : w.price);
@@ -88,6 +126,7 @@ function page(w) {
       {
         '@type': ['VisualArtwork', 'Product'], '@id': url + '#work', name: `${w.en} (${w.ko})`, url,
         image: SITE + w.img, description: w.desc.join(' '), artform: 'Painting', artMedium: 'Acrylic on canvas',
+        keywords: subjects.map((x) => x + ' 그림').join(', '),
         size: w.size, creator: { '@type': 'Person', '@id': SITE + '#artist', name: 'Youhwa', url: SITE },
         brand: { '@type': 'Brand', name: 'Artful Scarlet' },
         ...(w.award ? { award: w.award } : {}),
@@ -163,6 +202,7 @@ ${JSON.stringify(ld, null, 2).replace(/</g, '\\u003c')}
 ${w.expo ? `        <p class="wk-badge wk-badge--expo">${esc(w.expo)} 전시작</p>\n` : ''}${w.award ? `        <p class="wk-badge">${esc(w.award)}</p>\n` : ''}        <dl class="wk-specs">
           <div><dt>크기</dt><dd>${esc(w.size)}</dd></div>
           <div><dt>재료</dt><dd>캔버스에 아크릴</dd></div>
+          <div><dt>소재</dt><dd>${esc(subjects.join(', '))}</dd></div>
           <div><dt>${w.sold ? '상태' : '소장가'}</dt><dd class="wk-price">${price}</dd></div>
         </dl>
         <p class="wk-note">${w.sold ? '이 작품은 소장이 완료되었습니다. 비슷한 분위기의 그림은 맞춤 의뢰로 만나 보실 수 있어요.' : (small ? '원목 액자와 배송비가 포함된 가격입니다.' : '액자 없이 모서리까지 마감된 캔버스이며, 배송비가 포함된 가격입니다.')}</p>
@@ -229,3 +269,24 @@ targets.forEach((w) => {
   fs.writeFileSync(path.join(dir, 'index.html'), page(w));
 });
 console.log(`작품 페이지 ${targets.length}개 생성${draft ? ' (검색 제외)' : ''}`);
+
+if (!draft && !only.length) { // 전체 생성 때는 메인 목록과 사이트맵도 함께 맞춘다
+  // 메인 작품 목록: 자바스크립트를 실행하지 않는 검색 로봇도 작품 링크를 따라갈 수 있게 HTML에 넣어 둔다(화면은 app.js가 다시 그린다)
+  const cards = WORKS.map((w) => `          <article class="work-card"><a class="work-card__btn" href="works/${w.id}/"><figure class="work-card__media"><img src="${w.img}" alt="${esc(`${w.en} (${koName(w)}), ${SUBJECTS[w.id].join('·')} 그림`)}" width="1200" height="1500" loading="lazy" decoding="async"></figure><div class="work-card__info"><h3 class="work-card__en">${esc(w.en)}</h3><p class="work-card__ko">${esc(w.ko)}</p></div></a></article>`).join('\n');
+  replaceIn('index.html', /<!-- works:start -->[\s\S]*?<!-- works:end -->/, `<!-- works:start -->\n${cards}\n          <!-- works:end -->`);
+
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const urls = WORKS.map((w) => `  <url>
+    <loc>${SITE}works/${w.id}/</loc>
+    <lastmod>${today}</lastmod>
+    <image:image><image:loc>${SITE}${w.img}</image:loc></image:image>
+  </url>`).join('\n');
+  replaceIn('sitemap.xml', /<!-- works:start -->[\s\S]*?<!-- works:end -->/, `<!-- works:start -->\n${urls}\n  <!-- works:end -->`);
+}
+
+function replaceIn(file, re, text) {
+  const p = path.join(ROOT, file);
+  const old = fs.readFileSync(p, 'utf8');
+  if (!re.test(old)) throw new Error(file + '에서 작품 목록 자리를 찾지 못했습니다.');
+  fs.writeFileSync(p, old.replace(re, () => text));
+}
