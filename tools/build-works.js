@@ -48,7 +48,9 @@ const FILMS = {
 
 // 영상 대신 작업 과정 사진이 있는 작품(images/works/ 안의 파일 이름)
 const PROCESS = {
-  'lovely-kitty': 'process-lovely-kitty.jpg'
+  'lovely-kitty': 'process-lovely-kitty.jpg',
+  'road-to-dream': 'process-road-to-dream.jpg',
+  'cozy-greeting': 'process-cozy-greeting.jpg'
 };
 
 // 그림 속 소재. 제목·설명·본문의 '소재' 칸에 함께 쓴다(검색하는 말에 맞추되 그림에 있는 것만 적는다)
