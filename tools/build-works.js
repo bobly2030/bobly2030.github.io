@@ -29,6 +29,7 @@ const FILMS = {
   'where-the-lotus-calls': ['9_2k3HZR3_U'],
   'lotus-path': ['MGsjaluQhEE', 'hqcpNlLvR-0'],
   'touch': ['YEo269J3vAg'],
+  'like-venus': ['0JuXFsE6oT0'],
   'tree-of-stillness': ['NuN0CL4gT5Q'],
   'harmony-in-nature': ['lQjHYOvi27w'],
   'yellow-umbrella': ['jTWSV3g_7N8'],
