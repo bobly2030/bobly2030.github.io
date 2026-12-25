@@ -24,12 +24,13 @@
     navigator.clipboard.writeText(url).then(done, fallback);
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll('.film__play[data-yt]'), function (film) {
+  Array.prototype.forEach.call(document.querySelectorAll('.film__play'), function (film) {
     film.addEventListener('click', function () {
-    var id = film.getAttribute('data-yt');
+    var ig = film.getAttribute('data-ig');
+    var id = ig || film.getAttribute('data-yt');
     var f = document.createElement('iframe');
-    f.className = 'film__frame';
-    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+    f.className = 'film__frame' + (ig ? ' film__frame--ig' : '');
+    f.src = ig ? 'https://www.instagram.com/reel/' + id + '/embed/' : 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
     f.title = film.getAttribute('aria-label');
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;

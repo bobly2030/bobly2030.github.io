@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://bobly2030.github.io/';
-const CSS_V = '20261225c';
+const CSS_V = '20261225d';
 
 const args = process.argv.slice(2);
 const draft = args.includes('--draft');
@@ -22,6 +22,7 @@ const targets = only.length ? WORKS.filter((w) => only.includes(w.id)) : WORKS;
 const built = new Set(targets.map((w) => w.id));
 
 // 작품별 유튜브 쇼츠(작품당 최대 2편, 앞에 적은 영상이 먼저 보인다)
+// 인스타 릴스는 'ig:릴스코드'로 적고 미리보기를 images/works/reel-릴스코드.jpg에 둔다
 const FILMS = {
   'serenade-of-stillness': ['jZGCnBkrHtY', 'G9psMjrBqs0'],
   'whispers-of-the-lotus': ['0MkZvwpUwUY', 'zW2d5Ay2tTk'],
@@ -39,7 +40,8 @@ const FILMS = {
   'melody-by-the-sea': ['zUt2fi2yX7A'],
   'the-bakers-touch': ['ARu3BzKB6lw'],
   'baking-joy': ['NrNNTOSkKIs'],
-  'the-bread-garden': ['iSdpzSA2wMY']
+  'the-bread-garden': ['iSdpzSA2wMY'],
+  'the-way-to-you': ['ig:C0kY08XSkLj']
 };
 
 // 그림 속 소재. 제목·설명·본문의 '소재' 칸에 함께 쓴다(검색하는 말에 맞추되 그림에 있는 것만 적는다)
@@ -222,8 +224,8 @@ ${w.quoteKo ? `        <blockquote class="wk-quote">${esc(w.quoteKo)}</blockquot
 ${films.length ? `      <div class="wk-films${films.length > 1 ? ' wk-films--two' : ''}">
         <h2>작품 영상</h2>
         <div class="wk-films__list">
-${films.map((id, i) => `          <button class="film__play" type="button" data-yt="${id}" aria-label="${esc(w.en)} 영상${films.length > 1 ? ` ${i + 1}` : ''} 재생">
-            <img src="https://i.ytimg.com/vi/${id}/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'" alt="" loading="lazy" width="270" height="480">
+${films.map((id, i) => `          <button class="film__play" type="button" ${id.startsWith('ig:') ? `data-ig="${id.slice(3)}"` : `data-yt="${id}"`} aria-label="${esc(w.en)} 영상${films.length > 1 ? ` ${i + 1}` : ''} 재생">
+            <img src="${id.startsWith('ig:') ? `../../images/works/reel-${id.slice(3)}.jpg"` : `https://i.ytimg.com/vi/${id}/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'"`} alt="" loading="lazy" width="270" height="480">
             <span class="film__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
           </button>`).join('\n')}
         </div>
