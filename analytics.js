@@ -18,6 +18,7 @@
     var p = location.pathname;
     if (p.indexOf('/commission') === 0) return 'commission';
     if (p.indexOf('/web') === 0) return 'digital_dreamers';
+    if (p.indexOf('/print') === 0) return 'print';
     return 'main';
   }
   // 다른 스크립트에서도 쓸 수 있게: asTrack('generate_lead', {...})
@@ -43,7 +44,7 @@
       asTrack('instagram_click', { link_text: text(a), link_url: href });
     } else if (/youtube\.com|litt\.ly|blog\.naver/.test(href)) {
       asTrack('channel_click', { link_text: text(a), link_url: href });
-    } else if (/(^|\/)(commission|web)\/?$/.test(href.split('#')[0]) || /\/(commission|web)\//.test(href)) {
+    } else if (/(^|\/)(commission|web|print)\/?$/.test(href.split('#')[0]) || /\/(commission|web|print)\//.test(href)) {
       asTrack('service_detail_click', { link_text: text(a), link_url: href });
     } else if (a.hasAttribute('data-plan')) {
       asTrack('plan_select', { plan: a.getAttribute('data-plan') });
