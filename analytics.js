@@ -19,6 +19,7 @@
     if (p.indexOf('/commission') === 0) return 'commission';
     if (p.indexOf('/web') === 0) return 'digital_dreamers';
     if (p.indexOf('/print') === 0) return 'print';
+    if (p.indexOf('/works') === 0) return 'work';
     return 'main';
   }
   // 다른 스크립트에서도 쓸 수 있게: asTrack('generate_lead', {...})
