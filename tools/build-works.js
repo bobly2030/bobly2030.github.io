@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://bobly2030.github.io/';
-const CSS_V = '20261225e';
+const CSS_V = '20261225f';
 
 const args = process.argv.slice(2);
 const draft = args.includes('--draft');
@@ -43,7 +43,16 @@ const FILMS = {
   'the-bread-garden': ['iSdpzSA2wMY'],
   'the-way-to-you': ['ig:C0kY08XSkLj'],
   'fanfare-1-festival-of-my-life': ['ig:CpjAw7ujSvP'],
-  'walk-with-scarlet-and-cat': ['ig:C5UrrrNRngG']
+  'walk-with-scarlet-and-cat': ['ig:C5UrrrNRngG'],
+  'dreams-carried-by-the-wind': ['ig:C62X-iPR9jD'],
+  'mystical-voyage-with-butterfly': ['ig:C62X-iPR9jD'],
+  'fanfare-2-bloom-like-wild-flowers': ['ig:C62X-iPR9jD'],
+  'with-you': ['ig:C62X-iPR9jD']
+};
+
+// 한 작품이 아니라 전시장을 담은 영상: 제목을 '작품 영상' 대신 이 말로 보여 준다
+const FILM_TITLE = {
+  'ig:C62X-iPR9jD': '전시 현장 영상'
 };
 
 // 영상 대신 작업 과정 사진이 있는 작품(images/works/ 안의 파일 이름)
@@ -233,8 +242,8 @@ ${w.expo ? `        <p class="wk-badge wk-badge--expo">${esc(w.expo)} 전시작<
 ${w.quoteKo ? `        <blockquote class="wk-quote">${esc(w.quoteKo)}</blockquote>\n` : ''}${w.desc.map((p) => `        <p>${esc(p)}</p>`).join('\n')}
       </div>
 ${films.length ? `      <div class="wk-films${films.length > 1 ? ' wk-films--two' : ''}">
-        <h2>작품 영상</h2>
-        <div class="wk-films__list">
+        <h2>${FILM_TITLE[films[0]] || '작품 영상'}</h2>
+${FILM_TITLE[films[0]] ? '        <p>2024 서울 일러스트코리아에 걸린 모습입니다.</p>\n' : ''}        <div class="wk-films__list">
 ${films.map((id, i) => `          <button class="film__play" type="button" ${id.startsWith('ig:') ? `data-ig="${id.slice(3)}"` : `data-yt="${id}"`} aria-label="${esc(w.en)} 영상${films.length > 1 ? ` ${i + 1}` : ''} 재생">
             <img src="${id.startsWith('ig:') ? `../../images/works/reel-${id.slice(3)}.jpg"` : `https://i.ytimg.com/vi/${id}/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'"`} alt="" loading="lazy" width="270" height="480">
             <span class="film__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
