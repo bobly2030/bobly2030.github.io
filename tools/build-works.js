@@ -154,7 +154,25 @@ function page(w) {
         ...(w.award ? { award: w.award } : {}),
         offers: {
           '@type': 'Offer', url, priceCurrency: 'KRW', price: won(w.price),
-          availability: 'https://schema.org/' + (w.sold ? 'SoldOut' : 'InStock')
+          availability: 'https://schema.org/' + (w.sold ? 'SoldOut' : 'InStock'),
+          shippingDetails: {
+            '@type': 'OfferShippingDetails',
+            shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'KRW' },
+            shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'KR' },
+            deliveryTime: {
+              '@type': 'ShippingDeliveryTime',
+              handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' },
+              transitTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 5, unitCode: 'DAY' }
+            }
+          },
+          hasMerchantReturnPolicy: {
+            '@type': 'MerchantReturnPolicy',
+            applicableCountry: 'KR',
+            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+            merchantReturnDays: 7,
+            returnMethod: 'https://schema.org/ReturnByMail',
+            returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility'
+          }
         }
       },
       {
