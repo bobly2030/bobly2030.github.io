@@ -40,6 +40,7 @@ const FILMS = {
   'connection': ['zJJ7L5hR8VA'],
   'melody-by-the-sea': ['zUt2fi2yX7A'],
   'a-dream-embroidered-with-stars': ['LeU1WKwV_lc'],
+  'picnic': ['HPoF1sHrMyY'],
   'the-bakers-touch': ['ARu3BzKB6lw'],
   'baking-joy': ['NrNNTOSkKIs'],
   'the-bread-garden': ['iSdpzSA2wMY'],
