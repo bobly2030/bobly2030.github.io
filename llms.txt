@@ -66,7 +66,7 @@
 - AI 검색(챗GPT·제미나이·클로드)이 읽고 인용하기 좋은 구조로 소규모 브랜드·병원·학원·공방·전문직·작가·숙박 홈페이지 제작
 - 패키지: STANDARD 원페이지 19만 원(7일) / DELUXE 포트폴리오 갤러리 39만 원(14일) / PREMIUM 브랜드 홈페이지 69만 원(21일)
 - 상세: https://bobly2030.github.io/web/
-- 인쇄물 디자인(명함·리플렛·포스터·공간 안내물): STANDARD 감성 명함 4만 원(3일) / DELUXE 리플렛·포스터 12만 원(5일) / PREMIUM 브랜드 인쇄물 3종 세트 18만 원(7일), 인쇄 접수용 CMYK PDF 납품, 인쇄 실비 별도
+- 인쇄물 디자인(명함·리플렛·포스터·공간 안내물): STANDARD 감성 명함 4만 원(3일) / DELUXE 리플렛·포스터 8만 원(5일) / PREMIUM 브랜드 인쇄물 3종 세트 15만 원(7일), 인쇄 접수용 CMYK PDF 납품, 인쇄 실비 별도
 - 인쇄물 상세: https://bobly2030.github.io/print/
 
 ## Frequently Asked Questions
